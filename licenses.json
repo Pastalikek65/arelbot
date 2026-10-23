@@ -1,6 +1,18 @@
 {
   "sources": [
     {
+      "name": "Wikimedia Commons Kimim Ben visual cards",
+      "host": "commons.wikimedia.org",
+      "kind": "bundled-photographs",
+      "license": "Per-file CC BY, CC BY-SA, CC0 or Public Domain; see assets/identity_game/catalog.json and ATTRIBUTION.md",
+      "url": "https://commons.wikimedia.org/",
+      "source_governance": "pending",
+      "robots_policy": "review_required",
+      "terms_review": "review_required",
+      "production_signoff": "required",
+      "arel_use": "Locally bundled narrator-only profession and celebrity photos; no image requests during a match. Operator chose repository attribution, subject to per-file license review."
+    },
+    {
       "name": "GreyWolfDev/Werewolf",
       "host": "github.com",
       "kind": "bundled-source-and-rules-port",

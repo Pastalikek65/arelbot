@@ -16,6 +16,17 @@
     "current_step_automated_accepted": true,
     "catalog_registered_games": 40
   },
+  "identity_game_v2": {
+    "status": "release_candidate_local_verified_live_pending",
+    "current_step": "visual_narrator_game_local_validation",
+    "current_step_live_accepted": false,
+    "current_step_evidence": "deploy/evidence/kimimben-v2-local-20261023.json",
+    "catalog_cards": {"profession": 60, "celebrity": 60},
+    "private_card_delivery": "protected_direct_message_only",
+    "server_deployment": "NOT_RUN",
+    "telegram_two_account_acceptance": "NOT_RUN",
+    "github_publication": "waiting_for_explicit_user_request"
+  },
   "evidence_contracts": [
     {
       "file": "vds-readiness.json",

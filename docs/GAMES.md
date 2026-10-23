@@ -71,7 +71,7 @@ Oyun salonu: `/oyun`. Oyuna göre lobi, zorluk ve kategori seçilir. Gizli roll�
 | Ortak Hikâye | `/ortakhikaye` | 3–10 | Sırayla katkı verilen ortak anlatı. |
 | Bomba | `/bomba` | 2–12 | Süre baskısı altında kelime üretme ve oyuncu eleme. |
 | İki Doğru Bir Yalan | `/ikidogru` | 3–12 | Özel ifadeler ve grubun yalanı seçtiği oylama. |
-| Kimim Ben | `/kimimben` | 3–12 | 108 kimlik ve dört kategori; ikinci sorudan sonra kategori ipucu, kullanıcıya özel grup kartı, kalıcı özel sohbet kartı. Botla önceden konuştuysan yeniden `/start` gerekmez. |
+| Kimim Ben | `/kimimben` | Grup | Anlatıcı veya bot modu; Meslekler, Ünlüler ve Karışık destelerde 120 yerel görsel kart. Katılım lobisi yoktur. Görsel ve cevap yalnız insan anlatıcıya özelden gider; grup normal mesajla tahmin eder. İlk bilen sonraki anlatıcı olur. Açık eski evet/hayır maçları kendi motorunda tamamlanır. |
 | Çiz Bil | `/cizbil` | 2–12 | 80 somut çizilebilir kelime; lobide özel sohbet hazırlığı, çizerin gizli kelimeyi alıp çizimini fotoğrafla göndermesi, grupta iki tahmin hakkı, çizer dönüşümü ve puan. |
 | Takım Bilgi Ligi | `/takimligi` | 4–20 | Takımlara ayrılmış soru ve ortak skor akışı. |
 | Zehirli Kadeh | `/kadeh` | 3–10 | Gizli bilgiye dayalı grup seçimi ve eleme. |

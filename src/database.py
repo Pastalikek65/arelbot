@@ -117,6 +117,16 @@ class Database:
     @property
     def game_states(self): return Database._db["game_states"] if Database._db is not None else None
     @property
+    def game_slots(self):
+        if Database._db is None:
+            return None
+        try:
+            return Database._db["game_slots"]
+        except (KeyError, AssertionError):
+            # Older in-memory test stores expose only game_states. Production
+            # Motor databases always provide an indexed collection by name.
+            return None
+    @property
     def media_jobs(self): return Database._db["media_jobs"] if Database._db is not None else None
     @property
     def media_cache(self): return Database._db["media_cache"] if Database._db is not None else None
@@ -1777,6 +1787,15 @@ class Database:
     async def save_game_state(self, chat_id: int, game_type: str, state: Dict[str, Any]) -> None:
         if Database._db is None:
             raise RuntimeError("game_persistence_unavailable")
+        from src.games.game_slot import active_group_scope, game_is_active
+        from src.storage.game_slot_store import GameSlotCoordinator
+        slots = self.game_slots if active_group_scope(chat_id, game_type, state) or (
+            int(chat_id) < 0 and not game_is_active(state)) else None
+        coordinator = GameSlotCoordinator(self.game_states, slots) if slots is not None else None
+        if coordinator and active_group_scope(chat_id, game_type, state):
+            previous = await self.game_states.find_one({"chat_id": int(chat_id), "game_type": str(game_type)})
+            if not previous or not game_is_active(previous.get("state")):
+                await coordinator.reserve(chat_id, game_type, state)
         now = datetime.now(timezone.utc)
         fields = {"chat_id": chat_id, "game_type": game_type, "state": state, "updated_at": now}
         update = {"$set": fields}
@@ -1787,11 +1806,17 @@ class Database:
         await self.game_states.update_one(
             {"chat_id": chat_id, "game_type": game_type}, update, upsert=True,
         )
+        if coordinator and int(chat_id) < 0 and not game_is_active(state):
+            await coordinator.release(chat_id, game_type, state)
 
     async def create_game_state_if_absent(self, chat_id: int, game_type: str, state: Dict[str, Any]) -> bool:
         """Create one game session without replacing a concurrent lobby."""
         if Database._db is None:
             raise RuntimeError("game_persistence_unavailable")
+        from src.games.game_slot import active_group_scope
+        from src.storage.game_slot_store import GameSlotCoordinator
+        if active_group_scope(chat_id, game_type, state) and self.game_slots is not None:
+            await GameSlotCoordinator(self.game_states, self.game_slots).reserve(chat_id, game_type, state)
         now = datetime.now(timezone.utc)
         initial = {"chat_id": int(chat_id), "game_type": str(game_type), "state": state, "updated_at": now}
         if not self._game_has_financial_obligation(game_type, state):
@@ -1826,6 +1851,17 @@ class Database:
             raise RuntimeError("game_persistence_unavailable")
         if int(state.get("version", -1)) != int(expected_version) + 1:
             raise ValueError("game_state_version_invalid")
+        from src.games.game_slot import active_group_scope, game_is_active
+        from src.storage.game_slot_store import GameSlotCoordinator
+        slots = self.game_slots if active_group_scope(chat_id, game_type, state) or (
+            int(chat_id) < 0 and not game_is_active(state)) else None
+        coordinator = GameSlotCoordinator(self.game_states, slots) if slots is not None else None
+        if coordinator and active_group_scope(chat_id, game_type, state):
+            prior = await self.game_states.find_one({"chat_id": int(chat_id),
+                                                     "game_type": str(game_type),
+                                                     "state.version": int(expected_version)})
+            if prior and not game_is_active(prior.get("state")):
+                await coordinator.reserve(chat_id, game_type, state)
         now = datetime.now(timezone.utc)
         update = {"$set": {"state": state, "updated_at": now}}
         if self._game_has_financial_obligation(game_type, state):
@@ -1836,6 +1872,8 @@ class Database:
             {"chat_id": int(chat_id), "game_type": str(game_type), "state.version": int(expected_version)},
             update,
         )
+        if coordinator and result.modified_count and int(chat_id) < 0 and not game_is_active(state):
+            await coordinator.release(chat_id, game_type, state)
         return bool(result.modified_count)
 
     async def get_game_state(self, chat_id: int, game_type: str) -> Optional[Dict[str, Any]]:
@@ -1847,7 +1885,13 @@ class Database:
     async def delete_game_state(self, chat_id: int, game_type: str) -> None:
         if Database._db is None:
             raise RuntimeError("game_persistence_unavailable")
+        old = await self.game_states.find_one({"chat_id": chat_id, "game_type": game_type})
         await self.game_states.delete_one({"chat_id": chat_id, "game_type": game_type})
+        if old and int(chat_id) < 0 and self.game_slots is not None:
+            from src.storage.game_slot_store import GameSlotCoordinator
+            terminal = dict(old.get("state") or {}, phase="finished")
+            await GameSlotCoordinator(self.game_states, self.game_slots).release(
+                chat_id, game_type, terminal)
 
     @staticmethod
     def _active_secret_route_query(user_id: int) -> dict:
@@ -1886,10 +1930,13 @@ class Database:
             raise RuntimeError("game_persistence_unavailable")
         from src.games.puzzle_catalog import TEXT_PUZZLE_KEYS
         keys = [key if thread_id is None else f"{key}_t{int(thread_id)}" for key in sorted(TEXT_PUZZLE_KEYS)]
+        identity_key = "kimim_ben_v2" if thread_id is None else f"kimim_ben_v2_t{int(thread_id)}"
+        keys.append(identity_key)
         query = {"chat_id": int(chat_id), "game_type": {"$in": keys},
                  "state.phase": {"$nin": ["lobby", "finished", "cancelled", "expired"]},
                  "$or": [{"state.owner_id": int(user_id)},
-                         {"state.players": {"$elemMatch": {"id": int(user_id), "active": {"$ne": False}}}}]}
+                         {"state.players": {"$elemMatch": {"id": int(user_id), "active": {"$ne": False}}}},
+                         {"game_type": identity_key}]}
         projection = {"_id": 0, "game_type": 1, "state.game_key": 1, "state.phase": 1,
                       "state.panel_message_id": 1, "state.owner_id": 1, "state.thread_id": 1,
                       "state.players.id": 1, "state.players.active": 1}
@@ -1911,7 +1958,7 @@ class Database:
             raise RuntimeError("game_persistence_unavailable")
         import re
         from src.games.puzzle_catalog import PUZZLE_KEYS
-        puzzle_pattern = "^(?:" + "|".join(re.escape(key) for key in sorted(PUZZLE_KEYS)) + ")(?:_t[0-9]+)?$"
+        puzzle_pattern = "^(?:" + "|".join(re.escape(key) for key in sorted(PUZZLE_KEYS | {'kimim_ben_v2'})) + ")(?:_t[0-9]+)?$"
         query = {"$or": [
             {"game_type": {"$in": ["connect4", "tictactoe", "gomoku", "chess"]}, "$and": [
                 {"$or": [{"board_recovery_after": {"$exists": False}},
@@ -1945,6 +1992,13 @@ class Database:
                     {"state.private_retry_at": {"$exists": False}},
                     {"state.private_retry_at": {"$lte": now}},
                 ]},
+            ]},
+            {"game_type": {"$regex": r"^kimim_ben_v2(?:_t[0-9]+)?$"},
+             "state.phase": {"$nin": ["finished", "cancelled"]}, "$or": [
+                {"state.delivery_deadline": {"$lte": now, "$ne": None}},
+                {"state.result_until": {"$lte": now, "$ne": None}},
+                {"state.next_clue_at": {"$lte": now, "$ne": None}},
+                {"state.last_human_at": {"$lte": now - 300}},
             ]},
             {"game_type": "uno", "$or": [
                 {"state.status": "playing", "state.turn_expires_at": {"$lte": now, "$ne": None}},

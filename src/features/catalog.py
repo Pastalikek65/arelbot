@@ -1360,9 +1360,14 @@ production_signoff="required",
         permission="user", provider_key=None, provider_kind="local",
         cache_ttl_seconds=0, freshness_sla_seconds=0, async_mode=False,
         timeout_ms=2000, cost_class="local", audit_policy="game_action",
-        source_name="Arelbot özgün kalıcı " + puzzle.title + " motoru",
-        source_license="Arelbot", attribution_required=False,
-        rate_limit_per_minute=40, schema_version=1, state_key=puzzle.key,
+        source_name=("Arelbot Kimim Ben motoru + Wikimedia Commons kartları"
+                     if puzzle.key == "kimim_ben" else "Arelbot özgün kalıcı " + puzzle.title + " motoru"),
+        source_license=("Dosya bazlı CC BY / CC BY-SA / CC0 / kamu malı"
+                        if puzzle.key == "kimim_ben" else "Arelbot"),
+        attribution_required=puzzle.key == "kimim_ben",
+        rate_limit_per_minute=40,
+        schema_version=2 if puzzle.key == "kimim_ben" else 1,
+        state_key="kimim_ben_v2" if puzzle.key == "kimim_ben" else puzzle.key,
     ) for puzzle in PUZZLES)
 
     for definition in definitions:

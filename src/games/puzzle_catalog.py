@@ -35,7 +35,7 @@ PUZZLES = (
     PuzzleEntry('dedektif', 'Dedektif', 'dedektif', 'guess', 'reasoning_arcade', max_players=12),
     PuzzleEntry('amiral_batti', 'Amiral Battı', 'amiral', 'boards', 'social_arcade', min_players=2, max_players=2),
     PuzzleEntry('iki_dogru_bir_yalan', 'İki Doğru Bir Yalan', 'ikidogru', 'social', 'social_arcade', min_players=3, max_players=12),
-    PuzzleEntry('kimim_ben', 'Kimim Ben', 'kimimben', 'social', 'social_arcade', min_players=3, max_players=12),
+    PuzzleEntry('kimim_ben', 'Kimim Ben', 'kimimben', 'social', 'identity_game', min_players=1, max_players=100),
     PuzzleEntry('ciz_bil', 'Çiz Bil', 'cizbil', 'social', 'social_arcade', min_players=2, max_players=12),
     PuzzleEntry('takim_bilgi_ligi', 'Takım Bilgi Ligi', 'takimligi', 'social', 'social_arcade', min_players=4, max_players=20),
     PuzzleEntry('zehirli_kadeh', 'Zehirli Kadeh', 'kadeh', 'social', 'social_arcade', min_players=3, max_players=10),
@@ -54,6 +54,11 @@ SECRET_GAME_KEYS = frozenset({'tabu','casus','vampir_koylu','harf_maratonu','yas
 
 
 def puzzle_key_from_storage(value: str) -> str | None:
+    stored = str(value)
+    if stored == 'kimim_ben_v2' or stored.startswith('kimim_ben_v2_t') and stored[len('kimim_ben_v2_t'):].isdecimal():
+        return 'kimim_ben'
+    if stored == 'kimim_ben' or stored.startswith('kimim_ben_t') and stored[len('kimim_ben_t'):].isdecimal():
+        return 'kimim_ben_legacy'
     key, marker, topic = str(value).rpartition('_t')
     candidate = key if marker and topic.isdecimal() else str(value)
     return candidate if candidate in PUZZLE_KEYS else None

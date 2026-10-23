@@ -412,7 +412,14 @@ Wordle, Karşı Kelime, Anagram, Hafıza Eşleştirme, Mayın Tarlası, Sudoku, 
 
 ## On dört grup ve mantık oyunu (22 Ekim 2026)
 
-Harf Maratonu, Sözcük Avı, Yasak Harf, Ortak Hikâye, Bomba, Kör Sıralama, Kronoloji, Doğru–Yanlış, Dedektif, Amiral Battı, İki Doğru Bir Yalan, Kimim Ben, Takım Bilgi Ligi ve Zehirli Kadeh bu depoda uygulanan yerel motorlardır. Harici oyun kodu, kart paketi veya görsel alınmadı; proje kodu ve özgün metinleri MIT lisansındadır. Türkçe kelimeler mevcut sözlüğün bildirimini korur. Matematik önermeleri hesapla, mantık dosyaları bağımsız çözüm taramasıyla denetlenir. Kronoloji ve Dedektif olayları kurgudur. İki Doğru Bir Yalan iddialarında doğruluk işaretini anlatıcı belirler; bot doğruluğu araştırdığını iddia etmez. Zehirli Kadeh sanal bir oyundur ve gerçek içecek gerektirmez. Bu oyunlar sırasında dış API veya AI hakem çağrısı yapılmaz.
+Harf Maratonu, Sözcük Avı, Yasak Harf, Ortak Hikâye, Bomba, Kör Sıralama, Kronoloji, Doğru–Yanlış, Dedektif, Amiral Battı, İki Doğru Bir Yalan, Kimim Ben, Takım Bilgi Ligi ve Zehirli Kadeh bu depoda uygulanan yerel motorlardır. İlk sürüm Kimim Ben dahil bu oyunlara harici oyun kodu veya görsel alınmadı; proje kodu ve özgün metinleri MIT lisansındadır. Türkçe kelimeler mevcut sözlüğün bildirimini korur. Matematik önermeleri hesapla, mantık dosyaları bağımsız çözüm taramasıyla denetlenir. Kronoloji ve Dedektif olayları kurgudur. İki Doğru Bir Yalan iddialarında doğruluk işaretini anlatıcı belirler; bot doğruluğu araştırdığını iddia etmez. Zehirli Kadeh sanal bir oyundur ve gerçek içecek gerektirmez. Bu oyunlar sırasında dış API veya AI hakem çağrısı yapılmaz. Yeni Kimim Ben görselleri aşağıda ayrı kayıtlıdır.
+
+## Kimim Ben v2 görsel kartları (23 Ekim 2026)
+
+- `assets/identity_game/catalog.json` 60 meslek fotoğrafını ve mevcut yaş tahmini arşivindeki 60 ünlü portresini yerel dosya, SHA-256, fotoğrafçı, dosya sayfası ve lisans URL'siyle eşler. Ünlü portreleri yaş tahmini arşivinin fotoğraf lisanslarını aynen korur.
+- Meslek fotoğrafları Wikimedia Commons üzerinden dosya bazında CC BY, CC BY-SA, CC0 veya kamu malı metadata'sıyla indirilir; oyun turunda Wikimedia isteği yapılmaz. İndirilen meslek kopyaları 768 piksele küçültülmüş ve EXIF bilgileri çıkarılmış türevlerdir. Tam kredi ve değişiklik bilgisi `assets/identity_game/ATTRIBUTION.md` içindedir.
+- Kaynak bağlantıları bot panelinde veya gizli kart açıklamasında gösterilmez. Bu görüntü politikası işletmecinin isteğidir; her dosyanın atıf ve yeniden kullanım koşulları ayrıca gözden geçirilmeden katalogdaki kayıt hukuki onay anlamına gelmez. Uygun olmayan kart çıkarılır; bot kaynak etiketini gizlemek için lisans koşulunu atlamaz.
+- Bot yalnız seçili anlatıcıya `protect_content` ile özel sohbet fotoğrafı gönderir. Bot anlatıcılı turda hiçbir oyuncuya fotoğraf gönderilmez. Telegram Bot API 10.3 grup içi geçici görsel gönderimi kullanılmaz; teslim yanıtı ancak gönderimden sonra doğrulanabildiği için gizli kartın gruba düşme olasılığına izin verilmez.
 
 ## Telegram buton simgeleri (22 Ekim 2026)
 

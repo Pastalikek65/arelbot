@@ -1,0 +1,2617 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "job_ciftci",
+      "category": "profession",
+      "name": "Çiftçi",
+      "aliases": [
+        "çiftçi"
+      ],
+      "clues": [
+        "Geçimim mevsimlere bağlı",
+        "Toprağa emek veririm",
+        "Ürün yetiştiririm",
+        "Tarlada uzun saatler geçiririm",
+        "Hasatta tırpan kullanabilirim"
+      ],
+      "source_url": "https://commons.wikimedia.org/wiki/File:A_farmer_working_in_his_field_-_geograph.org.uk_-_5748682.jpg",
+      "author": "Evelyn Simak",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "image": "assets/identity_game/job_ciftci.jpg",
+      "sha256": "5ec1d4105bdd43c1edb91321e433fb8e9059cc4e34e9c503983237e8c986218a",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_asci",
+      "category": "profession",
+      "name": "Aşçı",
+      "aliases": [
+        "aşçı"
+      ],
+      "clues": [
+        "Kalabalıklar için hazırlık yaparım",
+        "Tat ve koku önemlidir",
+        "Tarifleri uygularım",
+        "Mutfakta çalışırım",
+        "Tencere ve bıçak elimden düşmez"
+      ],
+      "source_url": "https://commons.wikimedia.org/wiki/File:A_skilled_chef_in_gloves_focuses_on_cooking_at_an_outdoor_gathering,_surrounded_by_fresh_ingredients_and_kitchen_tools.jpg",
+      "author": "Shixart1985",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "image": "assets/identity_game/job_asci.jpg",
+      "sha256": "a6363008bdffaad2e261b896896e0e1b06c9f8fec24051273a4fb5e022f0b370",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_ogretmen",
+      "category": "profession",
+      "name": "Öğretmen",
+      "aliases": [
+        "öğretmen"
+      ],
+      "clues": [
+        "Günüm insanlara bir şey öğretmekle geçer",
+        "Sabır ve anlatım işimin parçasıdır",
+        "Ders planlarım",
+        "Sınıfta çalışırım",
+        "Öğrencilerime konuları açıklarım"
+      ],
+      "search": "teacher classroom students",
+      "source_url": "https://commons.wikimedia.org/wiki/File:A_college_professor_teaching_in_a_university_classroom_full_of_students_in_Tennessee,_United_States_01.jpg",
+      "author": "Harrison Keely",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "image": "assets/identity_game/job_ogretmen.jpg",
+      "sha256": "a7aa296867d1936f39699cbc8b283d9abe8b0daaa1db3360c6addd0d329a876b",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_doktor",
+      "category": "profession",
+      "name": "Doktor",
+      "aliases": [
+        "doktor"
+      ],
+      "clues": [
+        "İnsan sağlığıyla ilgilenirim",
+        "Belirtileri değerlendiririm",
+        "Hastanede çalışabilirim",
+        "Teşhis ve tedavi planlarım",
+        "Muayenede stetoskop kullanabilirim"
+      ],
+      "search": "medical doctor hospital",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Doctor_examines_patient%27s_ear.jpg",
+      "author": "Unknown photographer",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "image": "assets/identity_game/job_doktor.jpg",
+      "sha256": "18919dd20ad9c63907707eba37de14c6143ac86673d93292f3a1a582f9a6582c",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_hemsire",
+      "category": "profession",
+      "name": "Hemşire",
+      "aliases": [
+        "hemşire"
+      ],
+      "clues": [
+        "İnsan bakımında görev alırım",
+        "Vardiyalı çalışabilirim",
+        "Hastaları yakından izlerim",
+        "İlaç ve bakım uygulamalarını takip ederim",
+        "Hastanede hastaların yanında olurum"
+      ],
+      "search": "nurse hospital patient",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Nurse_takes_a_patient%27s_blood_pressure.jpg",
+      "author": "Bill Branson (Photographer)",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "image": "assets/identity_game/job_hemsire.jpg",
+      "sha256": "e7cf5e129537c5d92116b3968b9cab361929c9ce4ef5a8745e503b9767f44894",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_i_tfaiyeci",
+      "category": "profession",
+      "name": "İtfaiyeci",
+      "aliases": [
+        "i̇tfaiyeci"
+      ],
+      "clues": [
+        "Tehlikeli anlarda yardıma koşarım",
+        "Koruyucu ekipman giyerim",
+        "Acil çağrılara çıkarım",
+        "Duman ve alevle mücadele ederim",
+        "Yangın söndürme aracına binerim"
+      ],
+      "search": "firefighter fire truck",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Firefighter,_Ashton_Bay,_March_2017.jpg",
+      "author": "StevenTerblanche",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "image": "assets/identity_game/job_i_tfaiyeci.jpg",
+      "sha256": "7d2c4c7b44640dcf70542348babcf1480fd3f1a6ebc7e2af3d85c72a446915c1",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_polis",
+      "category": "profession",
+      "name": "Polis",
+      "aliases": [
+        "polis"
+      ],
+      "clues": [
+        "Kamu güvenliği için çalışırım",
+        "Olay yerinde görev alabilirim",
+        "Devriye gezerim",
+        "İhbarları değerlendiririm",
+        "Rozet ve üniforma taşıyabilirim"
+      ],
+      "search": "police officer patrol",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Two_officers_from_the_Bicycle_Police_Patrol_and_their_cycles_-_geograph.org.uk_-_6507518.jpg",
+      "author": "Evelyn Simak",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "image": "assets/identity_game/job_polis.jpg",
+      "sha256": "501fc8259e1ff24d2132c5e8884f78453bea248263d8b010b8a568db11cdc146",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_pilot",
+      "category": "profession",
+      "name": "Pilot",
+      "aliases": [
+        "pilot"
+      ],
+      "clues": [
+        "İşim sık sık seyahat gerektirir",
+        "Hava durumunu takip ederim",
+        "Kokpitte görev yaparım",
+        "Kalkış ve inişten sorumluyum",
+        "Uçağı kullanırım"
+      ],
+      "search": "airline pilot cockpit",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Maj_Baldwin-_C-130J_Super_Hercules_pilot_portrait_(6141963).jpg",
+      "author": "U.S. Air Force photo by Senior Airman Elizabeth Baker",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "image": "assets/identity_game/job_pilot.jpg",
+      "sha256": "a4250c7081001d39d50e966fe4426a1d02f079242aa3c2951a9020384d358dba",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_astronot",
+      "category": "profession",
+      "name": "Astronot",
+      "aliases": [
+        "astronot"
+      ],
+      "clues": [
+        "Yoğun bir eğitimden geçerim",
+        "Özel bir giysi kullanabilirim",
+        "Yerçekimsiz ortamı deneyimleyebilirim",
+        "Uzay görevine katılırım",
+        "Dünya dışına çıkan araçta çalışırım"
+      ],
+      "source_url": "https://commons.wikimedia.org/wiki/File:NASA_astronaut_Chris_Williams_poses_for_a_photo_in_a_spacesuit_(jsc2025e044425).jpg",
+      "author": "NASA Johnson Space Center / NASA/James Blair",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "image": "assets/identity_game/job_astronot.jpg",
+      "sha256": "b902da8a619c4890726aa23dfb07afbcf62752c0a8e63f0421e1d0afa4a9e3b1",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_veteriner",
+      "category": "profession",
+      "name": "Veteriner",
+      "aliases": [
+        "veteriner"
+      ],
+      "clues": [
+        "Hastalarım konuşarak derdini anlatamaz",
+        "Farklı türlerle karşılaşırım",
+        "Hayvanların sağlığını korurum",
+        "Klinikte patili hastalarım olur",
+        "Kedi ve köpekleri muayene ederim"
+      ],
+      "source_url": "https://commons.wikimedia.org/wiki/File:Pacific_Partnership_provide_veterinarian_training_to_the_staff_of_the_Koror_State_Animal_Shelter_and_Clinic_(9338514).jpg",
+      "author": "U.S. Navy photo by Seaman Elijah Webb",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "image": "assets/identity_game/job_veteriner.jpg",
+      "sha256": "782b73480d2e33ba4eee050d519f59c0e73186468d793a91ec03626d128ce555",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_arkeolog",
+      "category": "profession",
+      "name": "Arkeolog",
+      "aliases": [
+        "arkeolog"
+      ],
+      "clues": [
+        "Geçmişin izlerini araştırırım",
+        "Toprak altındaki buluntuları incelerim",
+        "Kazı alanında çalışabilirim",
+        "Eski uygarlıklara ait nesneleri belgelerim",
+        "Tarihi eserler peşindeyim"
+      ],
+      "source_url": "https://commons.wikimedia.org/wiki/File:Archaeologist_excavation_at_Brimpton_House,_59A_High_Street,_Kelvedon,_Essex,_September_2023.jpg",
+      "author": "Dr Elliott Hicks, Colchester Archaeological Trust",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "image": "assets/identity_game/job_arkeolog.jpg",
+      "sha256": "025153086f6f82f6d31115d991c462fa3d0357e7437ed9a2a5a07705a9438bd2",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_mimar",
+      "category": "profession",
+      "name": "Mimar",
+      "aliases": [
+        "mimar"
+      ],
+      "clues": [
+        "Önce kâğıt üzerinde düşünürüm",
+        "Mekânların kullanımını planlarım",
+        "Çizim ve ölçülerle çalışırım",
+        "Bina tasarımları hazırlarım",
+        "Yapıların planını çizerim"
+      ],
+      "search": "architect building plans",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Mujer_arquitecta_en_una_obra.jpg",
+      "author": "Ana Sofía Arreola",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "image": "assets/identity_game/job_mimar.jpg",
+      "sha256": "fa5d26b59a1e27e62e84b69c2d5c8e5b101a472b257a058a51428de58bbe6edd",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_marangoz",
+      "category": "profession",
+      "name": "Marangoz",
+      "aliases": [
+        "marangoz"
+      ],
+      "clues": [
+        "Ölçü almak işimin parçası",
+        "Atölyede çalışabilirim",
+        "Ağaç malzemeye şekil veririm",
+        "Mobilya üretebilirim",
+        "Testere ve rende kullanırım"
+      ],
+      "source_url": "https://commons.wikimedia.org/wiki/File:Skilled_Carpenter_Working_on_Wood_in_a_Workshop.jpg",
+      "author": "The open draft",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "image": "assets/identity_game/job_marangoz.jpg",
+      "sha256": "1ab3edfae92dd50a3f951345e51102a562cbac947e56cb707a89ea094c3ff0da",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_firinci",
+      "category": "profession",
+      "name": "Fırıncı",
+      "aliases": [
+        "fırıncı"
+      ],
+      "clues": [
+        "Günüm çok erken başlayabilir",
+        "Hamurla çalışırım",
+        "Sıcak bir tezgâhım vardır",
+        "Ekmek ve çörek çıkarırım",
+        "Ürünleri fırında pişiririm"
+      ],
+      "search": "baker bread oven",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Baker_woman%27s_hands_kneading_bread_dough.jpg",
+      "author": "Shixart1985",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "image": "assets/identity_game/job_firinci.jpg",
+      "sha256": "e7d9b4f90fb7426df2549d84e233b6c31a6b4d7551b8b51bef80bd8bd1804d2c",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_balikci",
+      "category": "profession",
+      "name": "Balıkçı",
+      "aliases": [
+        "balıkçı"
+      ],
+      "clues": [
+        "Hava durumunu dikkatle izlerim",
+        "Suyla iç içe çalışırım",
+        "Ağ kullanabilirim",
+        "Tekneyle denize açılabilirim",
+        "Denizden av toplarım"
+      ],
+      "source_url": "https://commons.wikimedia.org/wiki/File:Fishing_Boat_and_fisherman_-_geograph.org.uk_-_5239399.jpg",
+      "author": "David Anstiss",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "image": "assets/identity_game/job_balikci.jpg",
+      "sha256": "035dd662aae84ba709655dbfcfad59343579222046f2ea6cef77bfdf5f3d448a",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_eczaci",
+      "category": "profession",
+      "name": "Eczacı",
+      "aliases": [
+        "eczacı"
+      ],
+      "clues": [
+        "Sağlık alanında danışmanlık yaparım",
+        "İlaç bilgisi gerekir",
+        "Reçeteleri kontrol ederim",
+        "Raflarımda farklı ilaçlar bulunur",
+        "Hastaya ilacını teslim ederim"
+      ],
+      "source_url": "https://commons.wikimedia.org/wiki/File:Pharmacy_Team_Recognized_on_National_Pharmacist_Day_(8197412).jpg",
+      "author": "U.S. Navy NMRTC by Emily McCamy",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "image": "assets/identity_game/job_eczaci.jpg",
+      "sha256": "6572c28d2b17391eff18e8a7bdee10d40d5616216cd7e21a8b25d6a6a1f76400",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_dis_hekimi",
+      "category": "profession",
+      "name": "Diş Hekimi",
+      "aliases": [
+        "diş hekimi"
+      ],
+      "clues": [
+        "Sağlık alanında çalışırım",
+        "Küçük aletlerle hassas işlem yaparım",
+        "Ağız sağlığına bakarım",
+        "Dişleri muayene ederim",
+        "Çürük ve dolgu tedavisi yaparım"
+      ],
+      "source_url": "https://commons.wikimedia.org/wiki/File:Pediatric_dentist_is_Army_%E2%80%98brat%E2%80%99_at_heart_(5153725).jpg",
+      "author": "U.S. Army RHCE by Ashley Patoka",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "image": "assets/identity_game/job_dis_hekimi.jpg",
+      "sha256": "20b1382601d9ee218bcbd914d4a906d26ab45c7bacb8de974f9a14e6c92c8df9",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_gazeteci",
+      "category": "profession",
+      "name": "Gazeteci",
+      "aliases": [
+        "gazeteci"
+      ],
+      "clues": [
+        "Haber peşinde koşarım",
+        "Kaynakları doğrularım",
+        "Olayları kamuya aktarırım",
+        "Röportaj yapabilirim",
+        "Haber metni yazarım"
+      ],
+      "source_url": "https://commons.wikimedia.org/wiki/File:Femme_journaliste_reporter.jpg",
+      "author": "NZALLI MAMBOU Freddy",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "image": "assets/identity_game/job_gazeteci.jpg",
+      "sha256": "afd9c8bc361bb7426043a4825796d07d286037a87bf23fb49d1d9511ecb717e6",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_fotografci",
+      "category": "profession",
+      "name": "Fotoğrafçı",
+      "aliases": [
+        "fotoğrafçı"
+      ],
+      "clues": [
+        "Işık ve kadraj benim için önemlidir",
+        "Anları kaydederim",
+        "Objektif seçerim",
+        "Çekim yaparım",
+        "Fotoğraf makinesi kullanırım"
+      ],
+      "source_url": "https://commons.wikimedia.org/wiki/File:Photo_The_camera_moves_along_two_rails_during_a_tracking_shot_of_La_linea_bianca,_the_working_title_of_the_film_Cuori_senza_frontiere,_shot_at_the_border_with_the_former_Yugoslavia_1950_-_Touring_Club_Italiano_04_0676.jpg",
+      "author": "Unknown authorUnknown author",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "image": "assets/identity_game/job_fotografci.jpg",
+      "sha256": "1e53d38cbc2b29bc971b547319d7a48a89ebf6f8c1dec5d94da33ec29edc1b24",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_ressam",
+      "category": "profession",
+      "name": "Ressam",
+      "aliases": [
+        "ressam"
+      ],
+      "clues": [
+        "Renklerle çalışırım",
+        "Atölyede üretim yapabilirim",
+        "Fırçayla yüzey oluştururum",
+        "Tuval kullanırım",
+        "Resim yaparım"
+      ],
+      "search": "artist painting canvas",
+      "source_url": "https://commons.wikimedia.org/wiki/File:A_painter_at_work.jpg",
+      "author": "Rwebogora",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "image": "assets/identity_game/job_ressam.jpg",
+      "sha256": "f4058508cbc438516022d993d8db24ec221e9c07c065c4113dc84a78d01f434b",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_heykeltiras",
+      "category": "profession",
+      "name": "Heykeltıraş",
+      "aliases": [
+        "heykeltıraş"
+      ],
+      "clues": [
+        "Üç boyutlu düşünürüm",
+        "Malzemeye şekil veririm",
+        "Taş ya da kil kullanabilirim",
+        "Yontma işi yaparım",
+        "Heykel üretirim"
+      ],
+      "search": "sculptor sculpture studio",
+      "source_url": "https://commons.wikimedia.org/wiki/File:A_Sculptor_working_on_a_War_Memorial_to_Women_who_lost_their_lives_in_the_War_-_geograph.org.uk_-_97720.jpg",
+      "author": "Stephen Elwyn RODDICK",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "image": "assets/identity_game/job_heykeltiras.jpg",
+      "sha256": "830069bd87bd869187be8365aff358aa87ff01ee1d73b535c915d844854a1bdb",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_muzisyen",
+      "category": "profession",
+      "name": "Müzisyen",
+      "aliases": [
+        "müzisyen"
+      ],
+      "clues": [
+        "Sesler benim çalışma alanım",
+        "Prova yaparım",
+        "Sahnede bulunabilirim",
+        "Bir çalgı çalabilirim",
+        "Müzik icra ederim"
+      ],
+      "source_url": "https://commons.wikimedia.org/wiki/File:Musician_playing_handpan_instrument_in_the_office.png",
+      "author": "Drumkoon Handpan Musician",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "image": "assets/identity_game/job_muzisyen.jpg",
+      "sha256": "e8725d780529803abb8cb64696d70b98534a0fbbbc91dc08e8585e0c11625478",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_sofor",
+      "category": "profession",
+      "name": "Şoför",
+      "aliases": [
+        "şoför"
+      ],
+      "clues": [
+        "Yol benim iş yerimdir",
+        "Trafik kurallarına uyarım",
+        "Yolcu taşıyabilirim",
+        "Direksiyon başında uzun saatler geçiririm",
+        "Araç kullanarak çalışırım"
+      ],
+      "source_url": "https://commons.wikimedia.org/wiki/File:London_bus_driver_providing_driving_instruction_to_recruits.jpg",
+      "author": "Unknown authorUnknown author",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "image": "assets/identity_game/job_sofor.jpg",
+      "sha256": "5bdb31fc3e9672b73ce7f141cc2da566380a90616f18254d6dcda29aa6250ab1",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_tren_makinisti",
+      "category": "profession",
+      "name": "Tren Makinisti",
+      "aliases": [
+        "tren makinisti"
+      ],
+      "clues": [
+        "Rayları izlerim",
+        "Sefer saatine uyarım",
+        "Lokomotifte çalışırım",
+        "Vagonları çeken aracı kullanırım",
+        "Treni sürerim"
+      ],
+      "search": "train driver cab",
+      "source_url": "https://commons.wikimedia.org/wiki/File:81-553.3_cabin_and_driver.jpg",
+      "author": "Министерство труда республики Татарстан",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "image": "assets/identity_game/job_tren_makinisti.jpg",
+      "sha256": "8d709507c5d9b70a954ba207c2c22144d0107c08bc4007c45b0ca98dd7e54a53",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_dalgic",
+      "category": "profession",
+      "name": "Dalgıç",
+      "aliases": [
+        "dalgıç"
+      ],
+      "clues": [
+        "Özel donanım kullanırım",
+        "Nefesimi ekipmanla yönetirim",
+        "Suyun altına inerim",
+        "Derinde görev yapabilirim",
+        "Tüple dalış yaparım"
+      ],
+      "search": "diver underwater scuba",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Scuba_diver.jpg",
+      "author": "David Haberthür",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "image": "assets/identity_game/job_dalgic.jpg",
+      "sha256": "22151c84ca1b11ac92c3bce740aa645faaeb7464a7eef9f34429bee721921340",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_madenci",
+      "category": "profession",
+      "name": "Madenci",
+      "aliases": [
+        "madenci"
+      ],
+      "clues": [
+        "Koruyucu baret kullanırım",
+        "Yer altında çalışabilirim",
+        "Cevher ararım",
+        "Tünellerde görev yaparım",
+        "Maden çıkarırım"
+      ],
+      "source_url": "https://commons.wikimedia.org/wiki/File:Miners_underground_in_the_Chancellor_Gold_Mining_Co_mine,_Okanogan_County,_Washington,_ca_1905_(INDOCC_336).jpg",
+      "author": "Unknown authorUnknown author",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "image": "assets/identity_game/job_madenci.jpg",
+      "sha256": "ed35976591d1b97d096501166d9c028cf942d216851efb0c77eccbfbee0b7343",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_postaci",
+      "category": "profession",
+      "name": "Postacı",
+      "aliases": [
+        "postacı"
+      ],
+      "clues": [
+        "Adresleri iyi takip ederim",
+        "Gün boyu dağıtım yaparım",
+        "Zarf ve paket taşırım",
+        "Kapıları çalarım",
+        "Mektup teslim ederim"
+      ],
+      "search": "postal worker delivering mail",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Postman_George_Searle_delivering_mail,_Greymouth,_1986._CC310.jpg",
+      "author": "John Charlton",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "image": "assets/identity_game/job_postaci.jpg",
+      "sha256": "a8b8cf7342ee42230e5c52cbfc8780f701c266d127402e9e099a5bed7a49ed00",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_bahcivan",
+      "category": "profession",
+      "name": "Bahçıvan",
+      "aliases": [
+        "bahçıvan"
+      ],
+      "clues": [
+        "Mevsimleri yakından izlerim",
+        "Bitki bakımını bilirim",
+        "Budama yaparım",
+        "Bahçede çalışırım",
+        "Çiçekleri ve ağaçları yetiştiririm"
+      ],
+      "search": "gardener gardening plants",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Gardeners%27_hard-working_for_the_beauties_of_Sissi_Garden.jpg",
+      "author": "Jason M. C., Han",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "image": "assets/identity_game/job_bahcivan.jpg",
+      "sha256": "f5639c4ae77353f2ef7978e0a000353b13957ce0c6d2b264651d9698c53233b1",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_kasap",
+      "category": "profession",
+      "name": "Kasap",
+      "aliases": [
+        "kasap"
+      ],
+      "clues": [
+        "Keskin aletler kullanırım",
+        "Gıda hijyenine dikkat ederim",
+        "Etleri hazırlarım",
+        "Tezgahta et satarım",
+        "Et kesimi yaparım"
+      ],
+      "search": "butcher meat shop",
+      "source_url": "https://commons.wikimedia.org/wiki/File:A_butcher_at_work_cutting_meat_in_Borough_Market,_London.jpg",
+      "author": "Adrian Snood",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "image": "assets/identity_game/job_kasap.jpg",
+      "sha256": "101243766a475582552073640d7f6127704c5b69734ff40763e50f577d9350cd",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_terzi",
+      "category": "profession",
+      "name": "Terzi",
+      "aliases": [
+        "terzi"
+      ],
+      "clues": [
+        "Ölçü alırım",
+        "Kumaşla çalışırım",
+        "Dikiş makinesi kullanırım",
+        "Giysileri onarırım",
+        "Elbise dikerim"
+      ],
+      "source_url": "https://commons.wikimedia.org/wiki/File:A_Tailor_Sewing_Clothes_in_Her_Shop.jpg",
+      "author": "Meritkosy",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "image": "assets/identity_game/job_terzi.jpg",
+      "sha256": "18fdb5854cb742d224dca40f2087f74d975278f132866a73cef56e69624248f7",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_avukat",
+      "category": "profession",
+      "name": "Avukat",
+      "aliases": [
+        "avukat"
+      ],
+      "clues": [
+        "Dosyalarla çalışırım",
+        "Müvekkilimin haklarını savunurum",
+        "Mahkemede konuşabilirim",
+        "Hukuki danışmanlık veririm",
+        "Dava takibi yaparım"
+      ],
+      "search": "lawyer courthouse",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Attorney_meets_with_client_for_estate_planning.jpg",
+      "author": "Whoisjohngalt",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "image": "assets/identity_game/job_avukat.jpg",
+      "sha256": "87bf394ba9f02c0e5fccb72486be762911ef7b585e3e80cc734ab2ac76602f7f",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_hakim",
+      "category": "profession",
+      "name": "Hakim",
+      "aliases": [
+        "hakim"
+      ],
+      "clues": [
+        "Karar verirken tarafsız olmam gerekir",
+        "Duruşma yönetirim",
+        "Hukuk kurallarını uygularım",
+        "Mahkeme salonunda görev yaparım",
+        "Hüküm kurarım"
+      ],
+      "search": "judge courtroom",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Judge_Robert_A._Kirsch.jpg",
+      "author": "Joann Thornton Matos, on commission by Robert Kirsch",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "image": "assets/identity_game/job_hakim.jpg",
+      "sha256": "3f175e89dbe9c04198cc4f4adeac792cd90c26cd959bc22ccf7870e276020816",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_yazilimci",
+      "category": "profession",
+      "name": "Yazılımcı",
+      "aliases": [
+        "yazılımcı"
+      ],
+      "clues": [
+        "Sorunları adım adım çözerim",
+        "Bilgisayarda çok zaman geçiririm",
+        "Kod yazarım",
+        "Uygulama geliştiririm",
+        "Programlama dilleri kullanırım"
+      ],
+      "search": "software developer coding computer",
+      "source_url": "https://commons.wikimedia.org/wiki/File:African_software_developer_at_work,_Nigeria.jpg",
+      "author": "Jedchela",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "image": "assets/identity_game/job_yazilimci.jpg",
+      "sha256": "e0b64968cdd429c69132ef8f884fcfdbd95a7a63dd59db2bfcd4cb83f676a1a2",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_elektrikci",
+      "category": "profession",
+      "name": "Elektrikçi",
+      "aliases": [
+        "elektrikçi"
+      ],
+      "clues": [
+        "Önce güvenliği kontrol ederim",
+        "Kablolarla çalışırım",
+        "Devreleri incelerim",
+        "Priz ve tesisatı onarırım",
+        "Elektrik arızasını gideririm"
+      ],
+      "source_url": "https://commons.wikimedia.org/wiki/File:Electrician_01.jpg",
+      "author": "Amuzujoe",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "image": "assets/identity_game/job_elektrikci.jpg",
+      "sha256": "c2c8c9151b067fa0c132600932ba16cea222bd15f10aac44319361e92032fedd",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_tesisatci",
+      "category": "profession",
+      "name": "Tesisatçı",
+      "aliases": [
+        "tesisatçı"
+      ],
+      "clues": [
+        "Alet çantamla gezerim",
+        "Bağlantı yerlerini kontrol ederim",
+        "Borularla çalışırım",
+        "Su kaçağını bulurum",
+        "Musluk ve su tesisatı onarırım"
+      ],
+      "source_url": "https://commons.wikimedia.org/wiki/File:Cutting_a_pvc_pipe.jpg",
+      "author": "Korbla Johnny",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "image": "assets/identity_game/job_tesisatci.jpg",
+      "sha256": "77f3cc019b9f1f9c7a7b9b73f1840c0c1864eea30fc0596d2b746bf08e1fff73",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_kuafor",
+      "category": "profession",
+      "name": "Kuaför",
+      "aliases": [
+        "kuaför"
+      ],
+      "clues": [
+        "İnsanlarla yakın çalışırım",
+        "Makas kullanırım",
+        "Saç şekillendiririm",
+        "Salonda hizmet veririm",
+        "Saç kesimi yaparım"
+      ],
+      "source_url": "https://commons.wikimedia.org/wiki/File:Haircut_or_hair_Salon_From_Iran-_Canon_Photography-_Mostafa_Meraji-_fashion_Photo_07.jpg",
+      "author": "Mostafameraji",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "image": "assets/identity_game/job_kuafor.jpg",
+      "sha256": "764fdd586689e0cb4ed4bdd6095bf3a5b178296d8e23e3430a2905d5dc975863",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_psikolog",
+      "category": "profession",
+      "name": "Psikolog",
+      "aliases": [
+        "psikolog"
+      ],
+      "clues": [
+        "İyi dinlemek gerekir",
+        "Davranışları anlamaya çalışırım",
+        "Görüşme yaparım",
+        "Ruh sağlığı alanında çalışırım",
+        "Danışanla terapi yürütebilirim"
+      ],
+      "search": "psychologist counseling patient",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Counselling_session.jpg",
+      "author": "tiyowprasetyo",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "image": "assets/identity_game/job_psikolog.jpg",
+      "sha256": "8bebb9ef08e0b71aa1bb90ab99cbbab3b7017fc8fc9cdda16fc79378c76e9054",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_paramedik",
+      "category": "profession",
+      "name": "Paramedik",
+      "aliases": [
+        "paramedik"
+      ],
+      "clues": [
+        "Acil durumlara hazırlanırım",
+        "Hızlı karar veririm",
+        "Sağlık ekibiyle çalışırım",
+        "Ambulansla olay yerine giderim",
+        "İlk müdahaleyi yaparım"
+      ],
+      "search": "paramedic ambulance",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Paramedic_at_Work.JPG",
+      "author": "Elipongo",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "image": "assets/identity_game/job_paramedik.jpg",
+      "sha256": "38c8d4c88262d417631b95d6caf932ee5d2e907b23e0fb1331f3b4835e13e64a",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_i_nsaat_i_scisi",
+      "category": "profession",
+      "name": "İnşaat İşçisi",
+      "aliases": [
+        "i̇nşaat i̇şçisi"
+      ],
+      "clues": [
+        "Koruyucu baret takarım",
+        "Şantiyede görev alırım",
+        "Yapıların yükselmesine katkı veririm",
+        "İskele kullanabilirim",
+        "Bina yapımında çalışırım"
+      ],
+      "search": "construction worker building site",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Helper_on_construction_site.jpg",
+      "author": "Evode9373",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "image": "assets/identity_game/job_i_nsaat_i_scisi.jpg",
+      "sha256": "7c200d60d78d1b444f0c371196bbbc707e61e6390c83350cacb2070fd8136c0d",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_temizlik_gorevlisi",
+      "category": "profession",
+      "name": "Temizlik Görevlisi",
+      "aliases": [
+        "temizlik görevlisi"
+      ],
+      "clues": [
+        "Düzenli bir alan bırakırım",
+        "Hijyen kurallarını uygularım",
+        "Temizlik araçları kullanırım",
+        "Ortak alanları temizlerim",
+        "Süpürge ve paspasla çalışırım"
+      ],
+      "source_url": "https://commons.wikimedia.org/wiki/File:Window_cleaners_on_a_building_(Unsplash).jpg",
+      "author": "Samuel Zeller samuelzeller",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "image": "assets/identity_game/job_temizlik_gorevlisi.jpg",
+      "sha256": "fc3498c4dde44f86ad74288488b1daff1c7f59b48dd7a8841af27f9025ae51ef",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_garson",
+      "category": "profession",
+      "name": "Garson",
+      "aliases": [
+        "garson"
+      ],
+      "clues": [
+        "Kalabalık saatlerde hızlı hareket ederim",
+        "Siparişleri takip ederim",
+        "Masalarla ilgilenirim",
+        "Yemek servisi yaparım",
+        "Restoranda müşterilere servis ederim"
+      ],
+      "search": "waiter serving restaurant",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Waiter.jpg",
+      "author": "Joy Agyepong",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "image": "assets/identity_game/job_garson.jpg",
+      "sha256": "f038a19188ba4be85e586036907fefe27c917705bc1d02364c98e7dbffe56052",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_cevirmen",
+      "category": "profession",
+      "name": "Çevirmen",
+      "aliases": [
+        "çevirmen"
+      ],
+      "clues": [
+        "İki dil arasında köprü kurarım",
+        "Anlamı korumam gerekir",
+        "Metinlerle çalışabilirim",
+        "Konuşmaları başka dile aktarırım",
+        "Dilleri çeviririm"
+      ],
+      "search": "translator interpreting meeting",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Secretary_Kerry,_Laotian_Prime_Minister_Thammavong_Listen_to_Interpreter_Translate_Remarks_at_Outset_of_Bilateral_Meeting_in_Vientiane_(23969224723).jpg",
+      "author": "U.S. Department of State from United States",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "image": "assets/identity_game/job_cevirmen.jpg",
+      "sha256": "026a3b2397e78d66d58fc5135731ded2072f4aea5485d59ba98f4ed0f7ce7945",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_kutuphaneci",
+      "category": "profession",
+      "name": "Kütüphaneci",
+      "aliases": [
+        "kütüphaneci"
+      ],
+      "clues": [
+        "Sessiz bir ortamda çalışabilirim",
+        "Katalog düzenlerim",
+        "Okurlara yardımcı olurum",
+        "Kitapların yerini bilirim",
+        "Kütüphanede görev yaparım"
+      ],
+      "source_url": "https://commons.wikimedia.org/wiki/File:Joy_Cuskey,_librarian,_unpacking_books_for_the_first_library,_taking_over_the_old_Gum_Tree_Cafe_in_Todd_Street,_Alice_Springs,_Northern_Territory,_1953.jpg",
+      "author": "Unknown authorUnknown author",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "image": "assets/identity_game/job_kutuphaneci.jpg",
+      "sha256": "1ddd87f65fc22111aeba48d3cf2cca57900681537dad46d4186946a16ad03e26",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_arici",
+      "category": "profession",
+      "name": "Arıcı",
+      "aliases": [
+        "arıcı"
+      ],
+      "clues": [
+        "Koruyucu kıyafet giyerim",
+        "Kovanlarla ilgilenirim",
+        "Küçük kanatlı canlılarla çalışırım",
+        "Bal üretimine katkı veririm",
+        "Arı kolonilerini yönetirim"
+      ],
+      "source_url": "https://commons.wikimedia.org/wiki/File:DHS_Employees_Extract_Honey_From_Bees_on_Campus_(53008284599).jpg",
+      "author": "DHSgov",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "image": "assets/identity_game/job_arici.jpg",
+      "sha256": "40f395d8dc0ad8a38e8e63b775409648e628edd03100d760e6cfa78fb365d93c",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_haritaci",
+      "category": "profession",
+      "name": "Haritacı",
+      "aliases": [
+        "haritacı"
+      ],
+      "clues": [
+        "Konum bilgisi kullanırım",
+        "Ölçüm yaparım",
+        "Yeryüzünü çizimle anlatırım",
+        "Harita hazırlarım",
+        "Yolları ve sınırları işlerim"
+      ],
+      "source_url": "https://commons.wikimedia.org/wiki/File:Government_cartographer_develops_new_process_for_making_relief_maps._Washington,_D.C.,_Jan._13._Through_a_process_just_perfected_by_John_Braund,_Cartographer_for_the_U.S._Coast_and_Geodetic_LCCN2016874795.tif",
+      "author": "Harris & Ewing, photographer",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "image": "assets/identity_game/job_haritaci.jpg",
+      "sha256": "684170f86c1e1b259cc26d7f7797bc7e85940d59d73b6167eb8e1ea68e17dc69",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_denizci",
+      "category": "profession",
+      "name": "Denizci",
+      "aliases": [
+        "denizci"
+      ],
+      "clues": [
+        "Seyahatim günler sürebilir",
+        "Hava ve dalga önemlidir",
+        "Güvertede çalışırım",
+        "Gemide görev yaparım",
+        "Denizde sefer yaparım"
+      ],
+      "search": "sailor ship deck",
+      "source_url": "https://commons.wikimedia.org/wiki/File:HMS_Rodney_sailors_scrubbing_deck_crop.jpg",
+      "author": "Bri",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "image": "assets/identity_game/job_denizci.jpg",
+      "sha256": "0973abc117a4bef0c3689174c88039375b179281788178d07a6ac22d0c2e4b7f",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_rehber",
+      "category": "profession",
+      "name": "Rehber",
+      "aliases": [
+        "rehber"
+      ],
+      "clues": [
+        "İnsanlara yerleri tanıtırım",
+        "Tarih bilgisi işe yarar",
+        "Gruplarla gezerim",
+        "Gezi rotası anlatırım",
+        "Turistik turları yönetirim"
+      ],
+      "search": "tour guide group travel",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Tour_guide_addressing_a_group_in_China.JPG",
+      "author": "Ctny",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "image": "assets/identity_game/job_rehber.jpg",
+      "sha256": "bbdb44585bdb63aad3786600a62f72d98fcb1d173675ca0a986b0d59c3080a0a",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_dansci",
+      "category": "profession",
+      "name": "Dansçı",
+      "aliases": [
+        "dansçı"
+      ],
+      "clues": [
+        "Ritimle çalışırım",
+        "Prova yaparım",
+        "Sahnede hareket ederim",
+        "Koreografi uygularım",
+        "Dans ederek performans sergilerim"
+      ],
+      "search": "dancer performance stage",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ballet_dancer_performing_grand_jet%C3%A9_on_stage.jpg",
+      "author": "Anna.chaloupkova07",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "image": "assets/identity_game/job_dansci.jpg",
+      "sha256": "e977feec1c63d11bd823909b13bf019f8c407f4438eeae224c3b1301d7df8f8f",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_oyuncu",
+      "category": "profession",
+      "name": "Oyuncu",
+      "aliases": [
+        "oyuncu"
+      ],
+      "clues": [
+        "Bir başkasının yerine geçebilirim",
+        "Metin çalışırım",
+        "Kamera veya sahnede yer alırım",
+        "Rol canlandırırım",
+        "Dizi film ya da tiyatroda oynarım"
+      ],
+      "source_url": "https://commons.wikimedia.org/wiki/File:Iranin_theater_actor_Babak_Nahrain_performing_on_stage.jpg",
+      "author": "Alireza shamsadinloo",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "image": "assets/identity_game/job_oyuncu.jpg",
+      "sha256": "1ae067b0842f847a909e9e0e4a7e43e5e499edb4d83960a7b177ab4c1a2171f8",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_sporcu",
+      "category": "profession",
+      "name": "Sporcu",
+      "aliases": [
+        "sporcu"
+      ],
+      "clues": [
+        "Düzenli antrenman yaparım",
+        "Müsabakalara hazırlanırım",
+        "Performansım ölçülür",
+        "Bir branşta yarışırım",
+        "Sporu meslek olarak yaparım"
+      ],
+      "search": "athlete training sport",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Man_running_track_and_field.jpg",
+      "author": "ThoroughlyReviewed",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "image": "assets/identity_game/job_sporcu.jpg",
+      "sha256": "b7eea5930f0a545730af109aa6da3bb3c6afc4ced02e7c60e1216ae266b5f694",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_hakem",
+      "category": "profession",
+      "name": "Hakem",
+      "aliases": [
+        "hakem"
+      ],
+      "clues": [
+        "Tarafsız davranmalıyım",
+        "Kuralları uygularım",
+        "Maç sırasında karar veririm",
+        "Düdük çalabilirim",
+        "Spor karşılaşmasını yönetirim"
+      ],
+      "source_url": "https://commons.wikimedia.org/wiki/File:Referee_during_a_football_match.jpg",
+      "author": "Samson Ssemakadde",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "image": "assets/identity_game/job_hakem.jpg",
+      "sha256": "a8429bd26ee1f208babd2b588d3a46b3c5524643ecb921c0336e87de284b1770",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_antrenor",
+      "category": "profession",
+      "name": "Antrenör",
+      "aliases": [
+        "antrenör"
+      ],
+      "clues": [
+        "Başkalarının performansını geliştiririm",
+        "Çalışma programı hazırlarım",
+        "Takımı çalıştırabilirim",
+        "Taktik veririm",
+        "Sporculara idman yaptırırım"
+      ],
+      "source_url": "https://commons.wikimedia.org/wiki/File:Coach_with_team.jpg",
+      "author": "Jadegoke",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "image": "assets/identity_game/job_antrenor.jpg",
+      "sha256": "349a6f2e8881df687a67428a8bb0ce35a9542e6d9f64a613c5c06a6d9965825b",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_bilim_i_nsani",
+      "category": "profession",
+      "name": "Bilim İnsanı",
+      "aliases": [
+        "bilim i̇nsanı"
+      ],
+      "clues": [
+        "Merak benim işimin temelidir",
+        "Deney veya gözlem yaparım",
+        "Bulguları yayımlarım",
+        "Araştırma yürütürüm",
+        "Bilimsel soruları incelerim"
+      ],
+      "source_url": "https://commons.wikimedia.org/wiki/File:BSL-4_research_scientists_at_the_NIAID_Integrated_Research_Facility_in_Ft_Detrick,_Maryland_preparing_noninfectious_laboratory_materials.jpg",
+      "author": "NIAID",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "image": "assets/identity_game/job_bilim_i_nsani.jpg",
+      "sha256": "803ce70edef0414a2f78090e8c54dcf6ba0b431f8982d9510801c72c699387a4",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_gokbilimci",
+      "category": "profession",
+      "name": "Gökbilimci",
+      "aliases": [
+        "gökbilimci"
+      ],
+      "clues": [
+        "Gece göğü ilgimi çeker",
+        "Veriler ve teleskop kullanırım",
+        "Gezegenleri incelerim",
+        "Yıldızları araştırırım",
+        "Uzay cisimlerini gözlemlerim"
+      ],
+      "search": "astronomer telescope observatory",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Astronomers_working_at_La_Silla_(ann12046a).jpg",
+      "author": "ESO/S. Brunier for SkyPix",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "image": "assets/identity_game/job_gokbilimci.jpg",
+      "sha256": "250d127b79a88a086cef588f254dea474ce9083d8eeec293bb289c2745a57422",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_seramikci",
+      "category": "profession",
+      "name": "Seramikçi",
+      "aliases": [
+        "seramikçi"
+      ],
+      "clues": [
+        "Kil ile çalışırım",
+        "Çark kullanabilirim",
+        "Ürünleri fırınlarım",
+        "Çanak ve vazo yapabilirim",
+        "Seramik biçimlendiririm"
+      ],
+      "source_url": "https://commons.wikimedia.org/wiki/File:A_potter_is_making_a_pottery_vassal_on_a_wheel.jpg",
+      "author": "Arup Chandra Das",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "image": "assets/identity_game/job_seramikci.jpg",
+      "sha256": "d78b5e0dafc4b5f9874ee0a214deb03d08135248e1487bf01677daa864edb529",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_cicekci",
+      "category": "profession",
+      "name": "Çiçekçi",
+      "aliases": [
+        "çiçekçi"
+      ],
+      "clues": [
+        "Renkleri uyumlu seçerim",
+        "Bitkileri düzenlerim",
+        "Buket hazırlarım",
+        "Çiçek dükkânında çalışırım",
+        "Özel günler için çiçek satarım"
+      ],
+      "search": "florist flower shop",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Florist_putting_a_bouquet_together.jpg",
+      "author": "direct2Florist",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "image": "assets/identity_game/job_cicekci.jpg",
+      "sha256": "3036da9f1782d243c2c986e3771563fbb91e3b4440af7d5e35c83e062a5f74f1",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_kurye",
+      "category": "profession",
+      "name": "Kurye",
+      "aliases": [
+        "kurye"
+      ],
+      "clues": [
+        "Adresler arasında dolaşırım",
+        "Teslimat süresine dikkat ederim",
+        "Paket taşırım",
+        "Motor veya bisiklet kullanabilirim",
+        "Siparişi kapıya getiririm"
+      ],
+      "source_url": "https://commons.wikimedia.org/wiki/File:Bicycle_Courier_During_Winter_Storm.jpg",
+      "author": "Tessa Bury",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "image": "assets/identity_game/job_kurye.jpg",
+      "sha256": "59f950590f566a9634855fe6f64e8dbbaa99ac7bd008b63806c7c3bd6b3dd5ae",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_cocuk_bakicisi",
+      "category": "profession",
+      "name": "Çocuk Bakıcısı",
+      "aliases": [
+        "çocuk bakıcısı"
+      ],
+      "clues": [
+        "Sabır ve dikkat gerekir",
+        "Günlük bakım düzeni kurarım",
+        "Küçüklerle oyun oynarım",
+        "Çocukların güvenliğiyle ilgilenirim",
+        "Ailelere çocuk bakımında yardım ederim"
+      ],
+      "search": "childcare worker children",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Caretaker_reads_with_child.jpg",
+      "author": "Nor*cal skier",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "image": "assets/identity_game/job_cocuk_bakicisi.jpg",
+      "sha256": "f93da24a200c46ce5ec30be4d4b673e7e5f284bb7459841fa4b9f38ff4a60f65",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_muhasebeci",
+      "category": "profession",
+      "name": "Muhasebeci",
+      "aliases": [
+        "muhasebeci"
+      ],
+      "clues": [
+        "Rakamlarla çok çalışırım",
+        "Kayıtları düzenlerim",
+        "Gelir gider takip ederim",
+        "Vergi belgeleri hazırlarım",
+        "Mali hesapları tutarım"
+      ],
+      "search": "accountant office paperwork",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Accounting_in_Japan,_Taisho_era_-_Man_with_an_Abacus_and_an_Account_Book,_beside_Irori_(1914_by_Elstner_Hilton).jpg",
+      "author": "A.Davey from Portland, Oregon, EE UU",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "image": "assets/identity_game/job_muhasebeci.jpg",
+      "sha256": "d3d69087a76d20484ff10bd73fb065edb2491654d67c3de9f0abd5ef7bed1369",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "job_grafik_tasarimci",
+      "category": "profession",
+      "name": "Grafik Tasarımcı",
+      "aliases": [
+        "grafik tasarımcı"
+      ],
+      "clues": [
+        "Görsel iletişim kurarım",
+        "Renk ve düzen seçerim",
+        "Dijital araçlar kullanırım",
+        "Afiş veya logo tasarlarım",
+        "Grafik işler hazırlarım"
+      ],
+      "search": "graphic designer computer design",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Graphic_Designer.jpg",
+      "author": "Amuzujoe",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "image": "assets/identity_game/job_grafik_tasarimci.jpg",
+      "sha256": "4815a18fa2c77c9adfce51168f0cab3f2d8546fc82498c58005f98c7c74a000f",
+      "modified": "resized and EXIF removed"
+    },
+    {
+      "id": "celeb_q3500793",
+      "category": "celebrity",
+      "name": "Ayla Algan",
+      "aliases": [
+        "ayla algan"
+      ],
+      "clues": [
+        "Sahneyle de kamera önünde de çalıştım",
+        "Oyunculuk ve müzikle ilgilendim",
+        "Türk tiyatrosunda uzun yıllar yer aldım",
+        "Yeşilçam döneminde filmlerde oynadım",
+        "Adım A harfiyle başlar"
+      ],
+      "image": "assets/guess_age/q3500793.jpg",
+      "sha256": "6bfd7504b09fe242263456b0bb38cf32dc5644da3ad877dcd2cfe8b7111bb0f5",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ayla_Algan.JPG",
+      "author": "Bahar",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "id": "celeb_q3124589",
+      "category": "celebrity",
+      "name": "Gülse Birsel",
+      "aliases": [
+        "gülse birsel"
+      ],
+      "clues": [
+        "Öykülerimi mizahla anlatırım",
+        "Hem yazar hem oyuncuyum",
+        "Dizi senaryoları hazırladım",
+        "Avrupa Yakası ve Jet Sosyete ile tanınırım",
+        "Soyadım B harfiyle başlar"
+      ],
+      "image": "assets/guess_age/q3124589.jpg",
+      "sha256": "0a59e211ed4ade6611d525f61a1fda5ef709ddf07ee946a1e699351b80634933",
+      "source_url": "https://commons.wikimedia.org/wiki/File:G%C3%BClse_Birsel_2017.jpg",
+      "author": "BSRF",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "celeb_q85968355",
+      "category": "celebrity",
+      "name": "Aytaç Şaşmaz",
+      "aliases": [
+        "aytaç şaşmaz"
+      ],
+      "clues": [
+        "Kamera önünde rol alırım",
+        "Türk televizyon dizilerinde oynadım",
+        "Romantik komedi türünde göründüm",
+        "Baht Oyunu dizisinde yer aldım",
+        "Soyadım Ş harfiyle başlar"
+      ],
+      "image": "assets/guess_age/q85968355.jpg",
+      "sha256": "0bf27d58ec703ff331d89ca7275ee46f70542adb7f6f33558b55b7e102a0070e",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ayta%C3%A7_%C5%9Ea%C5%9Fmaz.jpg",
+      "author": "Serkan Yakın",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "id": "celeb_q94649066",
+      "category": "celebrity",
+      "name": "Selahattin Paşalı",
+      "aliases": [
+        "selahattin paşalı"
+      ],
+      "clues": [
+        "Oyunculuk yapıyorum",
+        "Dijital platform dizilerinde de rol aldım",
+        "Tarih ve dönem hikâyelerinde göründüm",
+        "Pera Palas'ta Gece Yarısı dizisinde oynadım",
+        "Soyadım P harfiyle başlar"
+      ],
+      "image": "assets/guess_age/q94649066.jpg",
+      "sha256": "61be398f4fbf23ef478ada9467ca4988b6fc29fc20785b64b10159589dcd0096",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Selahattin_Pa%C5%9Fal%C4%B1.jpg",
+      "author": "Serkan Yakın",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "id": "celeb_q85972263",
+      "category": "celebrity",
+      "name": "Kubilay Aka",
+      "aliases": [
+        "kubilay aka"
+      ],
+      "clues": [
+        "Televizyon oyuncusuyum",
+        "Gençlik ve dram yapımlarında yer aldım",
+        "Vatanım Sensin dizisinde göründüm",
+        "Çukur dizisindeki rolle tanınırım",
+        "Soyadım üç harflidir"
+      ],
+      "image": "assets/guess_age/q85972263.jpg",
+      "sha256": "0e9b584afc6d38ebfc7bae31e7c3ed97f9eecef72d286b242c68017d2a5e07c5",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kubilay_Aka.jpg",
+      "author": "This photo is available from Serkan Yakın and https://www.sekoloji.com/detay/. This file is licensed under the Creative Commons Attribution-Share Alike 3.0 Unported license.Attribution: Serkan Yakın and https://www.sek",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+      "id": "celeb_q6062254",
+      "category": "celebrity",
+      "name": "Caner Cindoruk",
+      "aliases": [
+        "caner cindoruk"
+      ],
+      "clues": [
+        "Dram dizilerinde rol alırım",
+        "Sinemada ve televizyonda oynadım",
+        "Kadın dizisinde yer aldım",
+        "Sadakatsiz dizisinde Volkan'ı canlandırdım",
+        "Soyadım C harfiyle başlar"
+      ],
+      "image": "assets/guess_age/q6062254.jpg",
+      "sha256": "a2389ad33590996e50182d9411a06a99d25dabe728b030f082763c41bb38d4cf",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Caner_Cindoruk_at_Berlin_Film_Festival_2026,_(P1230950)_(cropped).jpg",
+      "author": "User:Celestinesucess",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.en"
+    },
+    {
+      "id": "celeb_q3656276",
+      "category": "celebrity",
+      "name": "Talât Bulut",
+      "aliases": [
+        "talât bulut"
+      ],
+      "clues": [
+        "Uzun yıllardır kamera önündeyim",
+        "Türk sinemasında yer aldım",
+        "Televizyon dizilerinde baba rolleri de oynadım",
+        "Yasak Elma dizisinde Halit'i canlandırdım",
+        "Soyadım B harfiyle başlar"
+      ],
+      "image": "assets/guess_age/q3656276.jpg",
+      "sha256": "564c2093f8f24d6a5c371798bc26d9e0094bba7c8cf930b9e1fd8a8809b63ec6",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Talat_Bulut.jpg",
+      "author": "Serkan Yakın",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "id": "celeb_q3306683",
+      "category": "celebrity",
+      "name": "Merve Boluğur",
+      "aliases": [
+        "merve boluğur"
+      ],
+      "clues": [
+        "Televizyon dizilerinde oynadım",
+        "Gençlik yapımlarıyla tanındım",
+        "Kuzey Güney dizisinde göründüm",
+        "Acemi Cadı'da başroldeydim",
+        "Soyadım B harfiyle başlar"
+      ],
+      "image": "assets/guess_age/q3306683.jpg",
+      "sha256": "b2b1a8a35b91e1b18989e593093426e1ecd0feabc9260d393a4788a232996557",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Merve_Bolu%C4%9Fur.jpg",
+      "author": "Serkan Yakın",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "id": "celeb_q28858538",
+      "category": "celebrity",
+      "name": "Hilmi Cem İntepe",
+      "aliases": [
+        "hilmi cem i̇ntepe"
+      ],
+      "clues": [
+        "Önce yarışmayla geniş kitlelere ulaştım",
+        "Dans ve sporla da ilgilendim",
+        "Daha sonra oyunculuk yaptım",
+        "Survivor yarışmasını kazandım",
+        "Adım iki kelimelidir"
+      ],
+      "image": "assets/guess_age/q28858538.jpg",
+      "sha256": "db136ea05660e646fdd02d6fe0b4f97b208110f5564298aa2933f85bbf745f7d",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Hilmi_Cem_%C4%B0ntepe.jpg",
+      "author": "Serkan Yakın",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "id": "celeb_q31189339",
+      "category": "celebrity",
+      "name": "Berkay Ateş",
+      "aliases": [
+        "berkay ateş"
+      ],
+      "clues": [
+        "Tiyatro ve ekranda rol aldım",
+        "Dram türünde yapımlarda göründüm",
+        "Anne dizisinde oynadım",
+        "Çukur dizisinde Mahsun'u canlandırdım",
+        "Soyadım A harfiyle başlar"
+      ],
+      "image": "assets/guess_age/q31189339.jpg",
+      "sha256": "e7d34782fbc749685f7b73c22110f837ee22d5e39b24f5ea0ab2d60355da4772",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Berkay_Ate%C5%9F_at_Berlin_Film_Festival_2026,_(P1230950)_(cropped).jpg",
+      "author": "User:Celestinesucess",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.en"
+    },
+    {
+      "id": "celeb_q95786725",
+      "category": "celebrity",
+      "name": "Feyyaz Duman",
+      "aliases": [
+        "feyyaz duman"
+      ],
+      "clues": [
+        "Oyunculuk yapıyorum",
+        "Türk televizyon dramlarında rol aldım",
+        "Baraj dizisinde oynadım",
+        "Kadın dizisinde Arif'i canlandırdım",
+        "Soyadım D harfiyle başlar"
+      ],
+      "image": "assets/guess_age/q95786725.jpg",
+      "sha256": "c6172a78bd7ca70d1ec649e1a9134a43999c4975ad3ed229952a30bc02698c27",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Feyyaz_Duman_at_Berlin_Film_Festival_2026,_(P1230950)_(cropped).jpg",
+      "author": "User:Celestinesucess",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.en"
+    },
+    {
+      "id": "celeb_q388823",
+      "category": "celebrity",
+      "name": "Şener Şen",
+      "aliases": [
+        "şener şen"
+      ],
+      "clues": [
+        "Türk sinemasında uzun bir kariyerim var",
+        "Hem komedi hem dram rollerinde oynadım",
+        "Tosun Paşa filminde göründüm",
+        "Züğürt Ağa filminde başroldeydim",
+        "Soyadım üç harflidir"
+      ],
+      "image": "assets/guess_age/q388823.jpg",
+      "sha256": "f78bb0bf53e882e496d3489464258758f9e83f4ea1d0250114b2133663d189bc",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%C5%9Eener_%C5%9Een.jpg",
+      "author": "Serkan Yakın",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "id": "celeb_q328247",
+      "category": "celebrity",
+      "name": "Acun Ilıcalı",
+      "aliases": [
+        "acun ilıcalı"
+      ],
+      "clues": [
+        "Medya dünyasında çalışıyorum",
+        "Kariyerime spor muhabirliğiyle başladım",
+        "Televizyon yarışmaları hazırladım",
+        "TV8 ve Survivor ile anılırım",
+        "Acun Firarda'yı sundum"
+      ],
+      "image": "assets/guess_age/q328247.jpg",
+      "sha256": "d8f84a7a24624ea5c90b566ce7dae325e9ecc5202aa9daa5573f76ddeb9d758e",
+      "source_url": "https://commons.wikimedia.org/wiki/File:AcunIl%C4%B1cal%C4%B1.jpg",
+      "author": "Serkan Yakın",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "id": "celeb_q4118562",
+      "category": "celebrity",
+      "name": "İlhan Şeşen",
+      "aliases": [
+        "i̇lhan şeşen"
+      ],
+      "clues": [
+        "Şarkı söyler ve bestelerim",
+        "Bir müzik grubunun kurucularındandım",
+        "Oyunculuk da yaptım",
+        "Grup Gündoğarken ile tanınırım",
+        "Soyadım Ş harfiyle başlar"
+      ],
+      "image": "assets/guess_age/q4118562.jpg",
+      "sha256": "11e3f12c3a6012606c55cf8f4bb93434c78384c9d60dbbd795a7a426519ccf94",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%C4%B0lhan_%C5%9Ee%C5%9Fen_2012_konser_1_(cropped).jpg",
+      "author": "Küçükçekmece",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    {
+      "id": "celeb_q232745",
+      "category": "celebrity",
+      "name": "Azra Akın",
+      "aliases": [
+        "azra akın"
+      ],
+      "clues": [
+        "Moda ve ekran dünyasında yer aldım",
+        "Uluslararası bir güzellik yarışmasına katıldım",
+        "Türkiye'yi temsil ettim",
+        "2002 Miss World seçildim",
+        "Soyadım A harfiyle başlar"
+      ],
+      "image": "assets/guess_age/q232745.jpg",
+      "sha256": "0899ccb5e3fa824b0bab6a18156086c0179827f63b95652b022edd63cb426600",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Azra_Ak%C4%B1n_(2004)_(cropped).jpg",
+      "author": "End Productions",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "celeb_q3126013",
+      "category": "celebrity",
+      "name": "Halit Akçatepe",
+      "aliases": [
+        "halit akçatepe"
+      ],
+      "clues": [
+        "Yeşilçam filmlerinde oynadım",
+        "Komedi rollerimle tanınırım",
+        "Bir okul sınıfının unutulmaz kadrosundaydım",
+        "Hababam Sınıfı'nda Güdük Necmi'ydim",
+        "Soyadım A harfiyle başlar"
+      ],
+      "image": "assets/guess_age/q3126013.jpg",
+      "sha256": "caabc65da24fa1186ba4fbc7a92ea1bbaf91d3f44f90edec084d1cb22121558d",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Halit_Ak%C3%A7atepe.jpg",
+      "author": "Serkan Yakın",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "id": "celeb_q1129591",
+      "category": "celebrity",
+      "name": "Levent Kırca",
+      "aliases": [
+        "levent kırca"
+      ],
+      "clues": [
+        "Tiyatro ve televizyonda komedi yaptım",
+        "Toplumsal konuları mizahla anlattım",
+        "Skeçlerde pek çok karakter oynadım",
+        "Olacak O Kadar programını hazırladım",
+        "Soyadım K harfiyle başlar"
+      ],
+      "image": "assets/guess_age/q1129591.jpg",
+      "sha256": "db53c68fc6a16b9cac9517ccc126ef71f8fe0d357642f74f6560d35f9f38cb77",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Levent_K%C4%B1rca.jpg",
+      "author": "Serkan Yakın",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "id": "celeb_q6069981",
+      "category": "celebrity",
+      "name": "Gonca Vuslateri",
+      "aliases": [
+        "gonca vuslateri"
+      ],
+      "clues": [
+        "Tiyatro ve dizilerde oynadım",
+        "Komedi yapımlarında rol aldım",
+        "Türkiye'de televizyonla tanındım",
+        "Yalan Dünya dizisinde Eylem'i canlandırdım",
+        "Soyadım V harfiyle başlar"
+      ],
+      "image": "assets/guess_age/q6069981.jpg",
+      "sha256": "f65ec755eee693630845cf3ce6c007fe9c44583f9ef36b4b14446baaace2ed47",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Gonca_Vuslateri.jpg",
+      "author": "This photo is available from Serkan Yakın and https://www.sekoloji.com/detay/. This file is licensed under the Creative Commons Attribution-Share Alike 3.0 Unported license.Attribution: Serkan Yakın and https://www.sek",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+      "id": "celeb_q6455126",
+      "category": "celebrity",
+      "name": "İclâl Aydın",
+      "aliases": [
+        "i̇clâl aydın"
+      ],
+      "clues": [
+        "Hem kitap yazar hem oyunculuk yaparım",
+        "Romanlarım okurla buluştu",
+        "Ekranda aile hikâyelerinde yer aldım",
+        "Üç Kız Kardeş dizisinde oynadım",
+        "Adım İ harfiyle başlar"
+      ],
+      "image": "assets/guess_age/q6455126.jpg",
+      "sha256": "d580dfbe3ba2a60ec1f443505b9ebff7341032aea600e1ff802cdb7c633aa37b",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%C4%B0clal_Ayd%C4%B1n.jpg",
+      "author": "Serkan Yakın",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "id": "celeb_q4831964",
+      "category": "celebrity",
+      "name": "Ayşen Gruda",
+      "aliases": [
+        "ayşen gruda"
+      ],
+      "clues": [
+        "Yeşilçam komedileriyle tanındım",
+        "Tiyatro sahnesinde de çalıştım",
+        "Bir güzellik yarışması lakabım olmuştu",
+        "Domates Güzeli diye anıldım",
+        "Soyadım G harfiyle başlar"
+      ],
+      "image": "assets/guess_age/q4831964.jpg",
+      "sha256": "84763efeb913891e966aec53b376dbf39261b79730b11742a9bd56e948fc4b4f",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ay%C5%9Fen_Gruda.jpg",
+      "author": "Serkan Yakın",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "id": "celeb_q20470945",
+      "category": "celebrity",
+      "name": "Elçin Sangu",
+      "aliases": [
+        "elçin sangu"
+      ],
+      "clues": [
+        "Televizyon dizilerinde oyuncuyum",
+        "Romantik komediyle öne çıktım",
+        "Çarpışma dizisinde rol aldım",
+        "Kiralık Aşk'ta Defne'yi canlandırdım",
+        "Soyadım S harfiyle başlar"
+      ],
+      "image": "assets/guess_age/q20470945.jpg",
+      "sha256": "7a7e79397c50629a398418ec996ff47f16b7c8581a7384255f0953961fa73ac4",
+      "source_url": "https://commons.wikimedia.org/wiki/File:El%C3%A7in_Sangu_2017_October_(3)_(cropped).jpg",
+      "author": "Sakhalinio",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "celeb_q374415",
+      "category": "celebrity",
+      "name": "Kartal Tibet",
+      "aliases": [
+        "kartal tibet"
+      ],
+      "clues": [
+        "Yeşilçam'da hem oynadım hem yönettim",
+        "Tarihi kahraman filmlerinde göründüm",
+        "Komedi filmleri yönettim",
+        "Tarkan filmlerinde başroldeydim",
+        "Soyadım T harfiyle başlar"
+      ],
+      "image": "assets/guess_age/q374415.jpg",
+      "sha256": "6ff302385059f22beddcd3400b1bc49e4fa0e0ef4a84be241c762cb4247553e3",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kartal_Tibet.jpg",
+      "author": "Serkan Yakın",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "id": "celeb_q187253",
+      "category": "celebrity",
+      "name": "Zeki Alasya",
+      "aliases": [
+        "zeki alasya"
+      ],
+      "clues": [
+        "Türk komedisinde uzun yıllar çalıştım",
+        "Yönetmenlik de yaptım",
+        "Metin Akpınar ile sık sık beraber oynadım",
+        "Gülen Gözler filminde yer aldım",
+        "Soyadım A harfiyle başlar"
+      ],
+      "image": "assets/guess_age/q187253.jpg",
+      "sha256": "6afd0befb6840fa47e616f6e6c34ddfeac69d6fdcfb380e72eadc60687552f98",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Zeki_ALASYA.jpg",
+      "author": "Serkan Yakın",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "id": "celeb_q307906",
+      "category": "celebrity",
+      "name": "Özkan Uğur",
+      "aliases": [
+        "özkan uğur"
+      ],
+      "clues": [
+        "Müzik ve oyunculuk yaptım",
+        "Bas gitar çaldım",
+        "Üç kişilik bir grupla tanındım",
+        "MFÖ grubunun üyesiydim",
+        "Soyadım U harfiyle başlar"
+      ],
+      "image": "assets/guess_age/q307906.jpg",
+      "sha256": "62d8add7e40860e3b38a374d282aa63df602c070ce3b107a2003a603b41f15be",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%C3%96zkan_U%C4%9Fur_(Arif_V_216_%C4%B0zmir_galas%C4%B1).jpg",
+      "author": "BSRF",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "celeb_q7116454",
+      "category": "celebrity",
+      "name": "Ozan Güven",
+      "aliases": [
+        "ozan güven"
+      ],
+      "clues": [
+        "Sinemada ve dizilerde oynadım",
+        "Tarihi bir dizide rol aldım",
+        "Fi dizisinde başroldeydim",
+        "Muhteşem Yüzyıl'da Rüstem Paşa'yı oynadım",
+        "Soyadım G harfiyle başlar"
+      ],
+      "image": "assets/guess_age/q7116454.jpg",
+      "sha256": "642e55a3da4b533c17f209c2bf0b8cb729d23555f36fbb00275fe5c4e2289ec6",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Arif_V_216_%C4%B0zmir_galas%C4%B1_(cropped)_Ozan_G%C3%BCven.jpg",
+      "author": "User:BSRF",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "celeb_q468418",
+      "category": "celebrity",
+      "name": "Filiz Akın",
+      "aliases": [
+        "filiz akın"
+      ],
+      "clues": [
+        "Yeşilçam kuşağındanım",
+        "Türk sinemasında başroller oynadım",
+        "Zarif ve modern karakterlerle tanındım",
+        "Dört yapraklı yonca diye anılan yıldızlardanım",
+        "Soyadım A harfiyle başlar"
+      ],
+      "image": "assets/guess_age/q468418.jpg",
+      "sha256": "33b44c45e6574f071bbaed95ea913435d9d5e5766ba976d867abc39d1b7a5caf",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Filiz_Ak%C4%B1n_(3x4_cropped).JPG",
+      "author": "VikiPicture",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "celeb_q6063893",
+      "category": "celebrity",
+      "name": "Kerem Alışık",
+      "aliases": [
+        "kerem alışık"
+      ],
+      "clues": [
+        "Tiyatro ve televizyon oyuncusuyum",
+        "Sanatçı bir aileden geliyorum",
+        "Dram dizilerinde rol aldım",
+        "Bir Zamanlar Çukurova'da Fekeli'yi canlandırdım",
+        "Soyadım A harfiyle başlar"
+      ],
+      "image": "assets/guess_age/q6063893.jpg",
+      "sha256": "4249b18ea32d9e6c26f99bf69fd4e8b79eac4aabda4c3482e3d36f9a6be7413c",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kerem_Al%C4%B1%C5%9F%C4%B1k.jpg",
+      "author": "Serkan Yakın",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "id": "celeb_q6081168",
+      "category": "celebrity",
+      "name": "Furkan Andıç",
+      "aliases": [
+        "furkan andıç"
+      ],
+      "clues": [
+        "Televizyon dizilerinde oynuyorum",
+        "Romantik komedi rollerim var",
+        "Tatlı İntikam dizisinde rol aldım",
+        "Her Yerde Sen'de Demir'i canlandırdım",
+        "Soyadım A harfiyle başlar"
+      ],
+      "image": "assets/guess_age/q6081168.jpg",
+      "sha256": "43b9b82ee36a4fe37d19b50cdbce57b1976b9065cea9bd7ff5a4a79525995d1f",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Furkan_And%C4%B1%C3%A7_in_2025.jpg",
+      "author": "Harald Krichel",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "celeb_q505264",
+      "category": "celebrity",
+      "name": "Ezel Akay",
+      "aliases": [
+        "ezel akay"
+      ],
+      "clues": [
+        "Kamera arkasında çalışırım",
+        "Sinemada yönetmenlik yaparım",
+        "Neredesin Firuze filmini yönettim",
+        "Hacivat Karagöz Neden Öldürüldü filmini çektim",
+        "Soyadım A harfiyle başlar"
+      ],
+      "image": "assets/guess_age/q505264.jpg",
+      "sha256": "f6457dd27384e6a490085a34c78334c05e4dccf5f7c1916f528093c48f844953",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ezel_Akay.JPG",
+      "author": "Bahar",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "id": "celeb_q6082607",
+      "category": "celebrity",
+      "name": "İlker Ayrık",
+      "aliases": [
+        "i̇lker ayrık"
+      ],
+      "clues": [
+        "Oyunculuk ve sunuculuk yaptım",
+        "Komedi projelerinde yer aldım",
+        "Yarışma programı sundum",
+        "Ben Bilmem Eşim Bilir'i sundum",
+        "Soyadım A harfiyle başlar"
+      ],
+      "image": "assets/guess_age/q6082607.jpg",
+      "sha256": "ee4fc66ad1fb6d58d827f0cc2e85f862018bd76f60ea77d1eeceecf3210259cf",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%C4%B0lker_Ayr%C4%B1k_(1).jpg",
+      "author": "Sakhalinio",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "celeb_q95869434",
+      "category": "celebrity",
+      "name": "Turabi Çamkıran",
+      "aliases": [
+        "turabi çamkıran"
+      ],
+      "clues": [
+        "Spor ve yarışma dünyasında tanındım",
+        "Dövüş sporlarıyla ilgilendim",
+        "Bir ada yarışmasına katıldım",
+        "Survivor'ı birden fazla kez kazandım",
+        "Soyadım Ç harfiyle başlar"
+      ],
+      "image": "assets/guess_age/q95869434.jpg",
+      "sha256": "3e397ebd667b75a626380c1111c01eeb0308d1bf9f9edc707c8c7fd739c428e4",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Turabi_%C3%87amk%C4%B1ran_(cropped).jpg",
+      "author": "Mehmet Çamkıran",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+      "id": "celeb_q95206",
+      "category": "celebrity",
+      "name": "Nazan Eckes",
+      "aliases": [
+        "nazan eckes"
+      ],
+      "clues": [
+        "Televizyon sunucusuyum",
+        "Almanya'da ekranlarda yer aldım",
+        "Eğlence programları sundum",
+        "RTL ekranlarıyla tanınırım",
+        "Soyadım E harfiyle başlar"
+      ],
+      "image": "assets/guess_age/q95206.jpg",
+      "sha256": "5f2900fdb1c597751f4023d308d890588c67aefe86543ac33eb9e9b8ef77c35f",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2022-09-14-Nazan_Eckes_Deutscher_Fernsehpreis_2022-1844_(cropped).jpg",
+      "author": "Superbass",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "celeb_q6057825",
+      "category": "celebrity",
+      "name": "Şoray Uzun",
+      "aliases": [
+        "şoray uzun"
+      ],
+      "clues": [
+        "Oyunculuk ve sunuculuk yaptım",
+        "Aile komedilerinde oynadım",
+        "Seksenler dizisinde yer aldım",
+        "Seksenler'de Ahmet'i canlandırdım",
+        "Soyadım U harfiyle başlar"
+      ],
+      "image": "assets/guess_age/q6057825.jpg",
+      "sha256": "a986bc753c37213709606e2ce30a1d00c7300d0ebb6f291cf81605de3cc02a98",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%C5%9Eoray_Uzun_-_Engellilere_Dayan%C4%B1%C5%9Fma_gecesi_2_(cropped).jpg",
+      "author": "Küçükçekmece",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    {
+      "id": "celeb_q3446835",
+      "category": "celebrity",
+      "name": "Barış Falay",
+      "aliases": [
+        "barış falay"
+      ],
+      "clues": [
+        "Tiyatro ve televizyonda oynadım",
+        "Dram dizileriyle tanındım",
+        "Ezel dizisinde rol aldım",
+        "Medcezir'de Selim'i canlandırdım",
+        "Soyadım F harfiyle başlar"
+      ],
+      "image": "assets/guess_age/q3446835.jpg",
+      "sha256": "fb65693fe5b0340f7c7ae9ce586134209696a660d42016130c4b0f9156bf79d7",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Bar%C4%B1%C5%9F_Falay.jpg",
+      "author": "Serkan Yakın",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "id": "celeb_q23760",
+      "category": "celebrity",
+      "name": "Rowan Atkinson",
+      "aliases": [
+        "rowan atkinson"
+      ],
+      "clues": [
+        "İngiliz komedi oyuncusuyum",
+        "Az konuşan bir karakter yarattım",
+        "Blackadder dizisinde oynadım",
+        "Mr Bean karakteriyle tanınırım",
+        "Soyadım A harfiyle başlar"
+      ],
+      "image": "assets/guess_age/q23760.jpg",
+      "sha256": "9198b7c682b4351a5786c403f7efddf00aac71556f6fff411731a463a40368d5",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Rowan_Atkinson,_2011.jpg",
+      "author": "Eva Rinaldi",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    {
+      "id": "celeb_q243639",
+      "category": "celebrity",
+      "name": "Jason Derülo",
+      "aliases": [
+        "jason derülo"
+      ],
+      "clues": [
+        "Amerikalı pop şarkıcısıyım",
+        "Dans da yaparım",
+        "2000'lerin sonunda yükseldim",
+        "Whatcha Say adlı şarkıyla tanındım",
+        "Soyadım D harfiyle başlar"
+      ],
+      "image": "assets/guess_age/q243639.jpg",
+      "sha256": "faada1a7b1a81edc6d74ec4adc4be4ffdcf976d020dbe347f809905499af18ea",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Jason_Derulo_2.0.jpg",
+      "author": "Amy Martin Photography",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "celeb_q185465",
+      "category": "celebrity",
+      "name": "Paula Abdul",
+      "aliases": [
+        "paula abdul"
+      ],
+      "clues": [
+        "Şarkı ve dans kariyerim var",
+        "Koreografi de yaptım",
+        "Bir müzik yarışmasında jüriydim",
+        "American Idol jürisinde yer aldım",
+        "Soyadım A harfiyle başlar"
+      ],
+      "image": "assets/guess_age/q185465.jpg",
+      "sha256": "40e617c6764b39153d0c4d310d5efddf4639c40c2d7ff79c4ab7c0dffb74020e",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Paula_Abdul_(53384817755)_(cropped).jpg",
+      "author": "Super Festivals from Ft. Lauderdale, USA",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0"
+    },
+    {
+      "id": "celeb_q311754",
+      "category": "celebrity",
+      "name": "Jason Alexander",
+      "aliases": [
+        "jason alexander"
+      ],
+      "clues": [
+        "Amerikalı oyuncuyum",
+        "Komedi dizisinde uzun yıllar oynadım",
+        "Bir karakterim Jerry'nin arkadaşıydı",
+        "Seinfeld'de George Costanza'ydım",
+        "Soyadım A harfiyle başlar"
+      ],
+      "image": "assets/guess_age/q311754.jpg",
+      "sha256": "35ed561b236db529754f60f1c96b3e038a4501ef7769e98a744b3571fcd65f57",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Jason_Alexander_-_2009_(cropped).jpg",
+      "author": "flipchip / LasVegasVegas.com",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "id": "celeb_q58735",
+      "category": "celebrity",
+      "name": "Lily Allen",
+      "aliases": [
+        "lily allen"
+      ],
+      "clues": [
+        "İngiliz şarkıcıyım",
+        "Pop müzikte tanındım",
+        "2000'lerde çıkış yaptım",
+        "Smile adlı şarkıyı söyledim",
+        "Soyadım A harfiyle başlar"
+      ],
+      "image": "assets/guess_age/q58735.jpg",
+      "sha256": "ae14aa19497e104d3831577e6533305d6950773399c72fd7b5015731890db03c",
+      "source_url": "https://commons.wikimedia.org/wiki/File:El_Rey_Theatre_-_Lily_Allen_04_25_2018_-4_(28125957447)_(cropped).jpg",
+      "author": "Justin Higuchi from Los Angeles, CA, USA",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0"
+    },
+    {
+      "id": "celeb_q41594",
+      "category": "celebrity",
+      "name": "Christina Aguilera",
+      "aliases": [
+        "christina aguilera"
+      ],
+      "clues": [
+        "Güçlü sesiyle tanınan şarkıcıyım",
+        "Bir yetenek yarışmasında koçluk yaptım",
+        "2000'ler pop müziğinde öne çıktım",
+        "Genie in a Bottle şarkısını söyledim",
+        "Soyadım A harfiyle başlar"
+      ],
+      "image": "assets/guess_age/q41594.jpg",
+      "sha256": "635f3d763cf856d6bbaa62aa4f6aad80d73e92aa2a2595be485d15f07b4a5f4e",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Christina_Aguilera_(2006).jpg",
+      "author": "Rafael Amado Deras",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0"
+    },
+    {
+      "id": "celeb_q676094",
+      "category": "celebrity",
+      "name": "Drew Barrymore",
+      "aliases": [
+        "drew barrymore"
+      ],
+      "clues": [
+        "Çocuk yaşta sinemaya başladım",
+        "Amerikalı oyuncu ve sunucuyum",
+        "Bir uzaylı filminde küçükken oynadım",
+        "E.T. filminde rol aldım",
+        "Soyadım B harfiyle başlar"
+      ],
+      "image": "assets/guess_age/q676094.jpg",
+      "sha256": "ee0cf1702f0d82863efb9a77007fdbb1105349438cdecb17782b8c217685920c",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Drew_Barrymore_in_2019_(cropped).jpg",
+      "author": "Eva Rinaldi",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    {
+      "id": "celeb_q19810390",
+      "category": "celebrity",
+      "name": "Charlie Puth",
+      "aliases": [
+        "charlie puth"
+      ],
+      "clues": [
+        "Amerikalı müzisyenim",
+        "Şarkı yazıp piyano çalarım",
+        "Film müziğiyle geniş kitlelere ulaştım",
+        "See You Again şarkısını seslendirdim",
+        "Soyadım P harfiyle başlar"
+      ],
+      "image": "assets/guess_age/q19810390.jpg",
+      "sha256": "fa5319f97a478795ba7e76f3243907fa647119f5a404ae51db8e86e7c0d8492c",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Charlie_Puth_2017_(cropped).jpg",
+      "author": "LG전자",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0"
+    },
+    {
+      "id": "celeb_q212886",
+      "category": "celebrity",
+      "name": "Stephen Colbert",
+      "aliases": [
+        "stephen colbert"
+      ],
+      "clues": [
+        "Amerikan televizyonunda sunucuyum",
+        "Siyasi hiciv yaparım",
+        "Gece programı hazırladım",
+        "The Late Show'u sundum",
+        "Soyadım C harfiyle başlar"
+      ],
+      "image": "assets/guess_age/q212886.jpg",
+      "sha256": "fa8396e05d17143da2dde70c57dfd2d0b65a514e0c3bc16394ab3e2ff351440c",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Stephen_Colbert_June_2023.jpg",
+      "author": "Montclair Film",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0"
+    },
+    {
+      "id": "celeb_q13412374",
+      "category": "celebrity",
+      "name": "Bill Burr",
+      "aliases": [
+        "bill burr"
+      ],
+      "clues": [
+        "Stand-up komedyeniyim",
+        "Amerikalı oyuncu ve yazarım",
+        "Sahne gösterilerimle tanınırım",
+        "The Mandalorian dizisinde oynadım",
+        "Soyadım B harfiyle başlar"
+      ],
+      "image": "assets/guess_age/q13412374.jpg",
+      "sha256": "3467ec2edc022f54787ede5b0a2c691bf8dcac1190b45004e7143b81ca10baeb",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Bill_Burr_by_Gage_Skidmore.jpg",
+      "author": "Gage Skidmore",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "id": "celeb_q5649155",
+      "category": "celebrity",
+      "name": "Hannibal Buress",
+      "aliases": [
+        "hannibal buress"
+      ],
+      "clues": [
+        "Amerikalı komedyenim",
+        "Stand-up gösterileri yaparım",
+        "Televizyon skeçlerinde yer aldım",
+        "The Eric Andre Show'da göründüm",
+        "Soyadım B harfiyle başlar"
+      ],
+      "image": "assets/guess_age/q5649155.jpg",
+      "sha256": "3071356747ddca946a36636fd6d9840cecbae051b9ebd3c25db6a16198afbefa",
+      "source_url": "https://commons.wikimedia.org/wiki/File:7.29.12HannibalBuressByEzmosis.jpg",
+      "author": "Ezmosis",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+      "id": "celeb_q193517",
+      "category": "celebrity",
+      "name": "Emily Blunt",
+      "aliases": [
+        "emily blunt"
+      ],
+      "clues": [
+        "İngiliz oyuncuyum",
+        "Drama ve komedide rol aldım",
+        "The Devil Wears Prada'da oynadım",
+        "Oppenheimer filminde rol aldım",
+        "Soyadım B harfiyle başlar"
+      ],
+      "image": "assets/guess_age/q193517.jpg",
+      "sha256": "9ac1723801f59387debaa36ae6eb257ae2eecb9aaf49f11012225c2a99a7d08d",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Emily_Blunt_at_WWD_Style_Awards_2026-02.jpg",
+      "author": "Kevin Paul",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+      "id": "celeb_q1450",
+      "category": "celebrity",
+      "name": "Bruno Mars",
+      "aliases": [
+        "bruno mars"
+      ],
+      "clues": [
+        "Amerikalı şarkıcı ve prodüktörüm",
+        "Funk ve pop tarzında çalışırım",
+        "Bir ikili projede Silk Sonic adı vardı",
+        "24K Magic şarkısını söyledim",
+        "Sahne adım iki kelimelidir"
+      ],
+      "image": "assets/guess_age/q1450.jpg",
+      "sha256": "05eb5600dedb99a55e84bbb037b5d4be2cc0b63ebcb2de19a829e0d0820e4bb0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:BrunoMars24KMagicWorldTourLive_(cropped).jpg",
+      "author": "slgckgc",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+      "id": "celeb_q37150",
+      "category": "celebrity",
+      "name": "Lana Del Rey",
+      "aliases": [
+        "lana del rey"
+      ],
+      "clues": [
+        "Amerikalı şarkıcıyım",
+        "Melankolik pop tarzıyla tanınırım",
+        "Sinema estetiğini müziğe taşırım",
+        "Summertime Sadness şarkısını söyledim",
+        "Sahne adım üç kelimelidir"
+      ],
+      "image": "assets/guess_age/q37150.jpg",
+      "sha256": "d644ac89d89522f52ad2e051e3187e23f2875a9b60384bc257dbb20556e4649f",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Lana_Del_Rey_at_the_Echo_Awards_2013.jpg",
+      "author": "Avda",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "id": "celeb_q54527",
+      "category": "celebrity",
+      "name": "Billie Jean King",
+      "aliases": [
+        "billie jean king"
+      ],
+      "clues": [
+        "Tenis dünyasında tanınırım",
+        "Grand Slam şampiyonluklarım var",
+        "Kadın sporunda eşitlik için çalıştım",
+        "Battle of the Sexes maçında oynadım",
+        "Soyadım K harfiyle başlar"
+      ],
+      "image": "assets/guess_age/q54527.jpg",
+      "sha256": "b33034979bbaf4b1226ed0959955700b6ac58e3bff97d9d3ef667a97bed2409b",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Billie_Jean_King_at_the_2026_Sundance_Film_Festival_02_(cropped).jpg",
+      "author": "Claire Fridkin",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "celeb_q296609",
+      "category": "celebrity",
+      "name": "Russell Brand",
+      "aliases": [
+        "russell brand"
+      ],
+      "clues": [
+        "İngiliz komedyen ve oyuncuyum",
+        "Stand-up sahnesine çıktım",
+        "Radyo ve televizyon yaptım",
+        "Get Him to the Greek filminde oynadım",
+        "Soyadım B harfiyle başlar"
+      ],
+      "image": "assets/guess_age/q296609.jpg",
+      "sha256": "ca1d6b995c3547003a7083c2569124381036d2041b0fde2dfaca445ef52487a8",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Russell_Brand_2025.jpg",
+      "author": "Gage Skidmore",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "celeb_q234959",
+      "category": "celebrity",
+      "name": "Hayley Atwell",
+      "aliases": [
+        "hayley atwell"
+      ],
+      "clues": [
+        "İngiliz oyuncuyum",
+        "Sinema ve dizilerde rol aldım",
+        "Bir süper kahraman evreninde göründüm",
+        "Peggy Carter'ı canlandırdım",
+        "Soyadım A harfiyle başlar"
+      ],
+      "image": "assets/guess_age/q234959.jpg",
+      "sha256": "a69ad35660edbe651ce15d86746d4a793464e91582d2ee4b9946b75eafc1f826",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Hayley_Atwell_2025_(crop).jpg",
+      "author": "Harald Krichel",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "celeb_q187033",
+      "category": "celebrity",
+      "name": "Sally Field",
+      "aliases": [
+        "sally field"
+      ],
+      "clues": [
+        "Amerikalı oyuncuyum",
+        "Birden fazla Oscar kazandım",
+        "Forrest Gump filminde oynadım",
+        "Mrs Doubtfire filminde de rol aldım",
+        "Soyadım F harfiyle başlar"
+      ],
+      "image": "assets/guess_age/q187033.jpg",
+      "sha256": "f10246c2fe0d3aecdee8b452428a980c55a69fad09dedaeffd24cc06ecc9c70e",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Sally_Field_-_Grauman%27s_Egyptian_Theatre_-_Norma_Rae.jpg",
+      "author": "Kevin Paul",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+      "id": "celeb_q228638",
+      "category": "celebrity",
+      "name": "Isla Fisher",
+      "aliases": [
+        "isla fisher"
+      ],
+      "clues": [
+        "Avustralyalı oyuncuyum",
+        "Komedi filmlerinde rol aldım",
+        "Bir alışveriş filmiyle tanındım",
+        "Confessions of a Shopaholic'te oynadım",
+        "Soyadım F harfiyle başlar"
+      ],
+      "image": "assets/guess_age/q228638.jpg",
+      "sha256": "f005d68e0b783fc1626cd6c45cb65174b0d38addb9f9280d68104beaab3ebd47",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Isla_Fisher.jpg",
+      "author": "Raph_PH",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+      "id": "celeb_q219878",
+      "category": "celebrity",
+      "name": "Emma Bunton",
+      "aliases": [
+        "emma bunton"
+      ],
+      "clues": [
+        "İngiliz şarkıcıyım",
+        "Bir kız grubunda yer aldım",
+        "Grubum 1990'larda çok ünlüydü",
+        "Spice Girls'te Baby Spice'tım",
+        "Soyadım B harfiyle başlar"
+      ],
+      "image": "assets/guess_age/q219878.jpg",
+      "sha256": "28d36bcc5f7e04816665565b8dd8fc26ba4f94d2ecef31767f40e10d977d0b1a",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Baby_Spice_Emma_Bunton.jpg",
+      "author": "rodwey2004",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    {
+      "id": "celeb_q15072714",
+      "category": "celebrity",
+      "name": "James Acaster",
+      "aliases": [
+        "james acaster"
+      ],
+      "clues": [
+        "İngiliz komedyenim",
+        "Stand-up gösterileri yaparım",
+        "Panel programlarında görünürüm",
+        "Taskmaster yarışmasına katıldım",
+        "Soyadım A harfiyle başlar"
+      ],
+      "image": "assets/guess_age/q15072714.jpg",
+      "sha256": "26cf9fbb6744f8290a163ed0872fd24eb04397b4f83d1261ec8e538ddb1fa6e9",
+      "source_url": "https://commons.wikimedia.org/wiki/File:AcasterVaud011118_(45011799794)_(cropped).jpg",
+      "author": "Raph_PH",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0"
+    },
+    {
+      "id": "celeb_q216934",
+      "category": "celebrity",
+      "name": "Sean Kingston",
+      "aliases": [
+        "sean kingston"
+      ],
+      "clues": [
+        "Jamaika kökenli Amerikalı şarkıcıyım",
+        "Reggae ve pop etkileri taşırım",
+        "2000'lerde hit çıkardım",
+        "Beautiful Girls şarkısını söyledim",
+        "Sahne adım iki kelimelidir"
+      ],
+      "image": "assets/guess_age/q216934.jpg",
+      "sha256": "fdd05e79efbe23443dbc610f1cad5822abc7fa9ababda82f57977e8b99afa8dc",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Sean_Kingston_Shout_Awards.jpg",
+      "author": "Irwandy Mazwir",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0"
+    },
+    {
+      "id": "celeb_q549101",
+      "category": "celebrity",
+      "name": "John Bradley-West",
+      "aliases": [
+        "john bradley-west"
+      ],
+      "clues": [
+        "İngiliz oyuncuyum",
+        "Fantastik bir dizide uzun süre oynadım",
+        "Kuzeyde geçen hikâyede yer aldım",
+        "Game of Thrones'ta Samwell Tarly'ydim",
+        "Soyadım iki parçalıdır"
+      ],
+      "image": "assets/guess_age/q549101.jpg",
+      "sha256": "d96504f6214e79d86dc1528d993f6edb1d5188c0bc3a2461ea32a96182f1c98e",
+      "source_url": "https://commons.wikimedia.org/wiki/File:John_Bradley_by_Gage_Skidmore_2.jpg",
+      "author": "Gage Skidmore",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "id": "celeb_q11677",
+      "category": "celebrity",
+      "name": "Lindsay Davenport",
+      "aliases": [
+        "lindsay davenport"
+      ],
+      "clues": [
+        "Amerikalı tenisçiyim",
+        "Grand Slam kazandım",
+        "Teklerde dünya bir numarası oldum",
+        "1990'larda ve 2000'lerde zirvedeydim",
+        "Soyadım D harfiyle başlar"
+      ],
+      "image": "assets/guess_age/q11677.jpg",
+      "sha256": "4bdebc99b07f947d825ce80f1714915dfb756349412f2d168ae470a302340644",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Davenport_Lindsay.jpg",
+      "author": "Donna & Keith",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0"
+    },
+    {
+      "id": "celeb_q378072",
+      "category": "celebrity",
+      "name": "Jason Bonham",
+      "aliases": [
+        "jason bonham"
+      ],
+      "clues": [
+        "İngiliz davulcuyum",
+        "Babam da çok ünlü bir davulcuydu",
+        "Rock müzikle tanınırım",
+        "Led Zeppelin ailesiyle bağlantım var",
+        "Soyadım B harfiyle başlar"
+      ],
+      "image": "assets/guess_age/q378072.jpg",
+      "sha256": "2814c30ff21a956258818a3710f95a7829961bbfff99a7eb535948dca9a0308f",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Jason_Bonham_2009.jpg",
+      "author": "Toglenn",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "id": "celeb_q19880662",
+      "category": "celebrity",
+      "name": "Jidenna",
+      "aliases": [
+        "jidenna"
+      ],
+      "clues": [
+        "Amerikalı rapçi ve şarkıcıyım",
+        "Sahne adım tek kelimedir",
+        "2010'larda çıkış yaptım",
+        "Classic Man şarkısıyla tanındım",
+        "Adım J harfiyle başlar"
+      ],
+      "image": "assets/guess_age/q19880662.jpg",
+      "sha256": "dea0c6b65e4785eb800af366d6a6e714e5889e9db7af2ce80a14fc2abcc8a8eb",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Jidenna.jpg",
+      "author": "goatling",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  ]
+}

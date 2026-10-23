@@ -161,6 +161,7 @@ async def test_primary_timeout_falls_back_to_groq(monkeypatch):
     result = await engine._request_with_failover(
         messages=[{"role": "user", "content": "test"}],
         tools=[],
+        services=[ServiceType.FREEMODEL, ServiceType.GROQ],
     )
 
     assert result["service"] == ServiceType.GROQ

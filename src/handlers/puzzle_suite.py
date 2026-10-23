@@ -31,7 +31,8 @@ class PuzzleSuite:
             return await self.command(update, context, key)
         family = {'wp:': 'word', 'gp:': 'grid', 'lp:': 'logic',
                   'wa:':'word_arcade', 'ra:':'reasoning_arcade', 'sa:':'social_arcade',
-                  'ct:':'card_table', 't2:':'tile2048', 'ca:':'clue_arcade'}
+                  'ct:':'card_table', 't2:':'tile2048', 'ca:':'clue_arcade',
+                  'kb:':'identity_game'}
         for prefix, name in family.items():
             if data.startswith(prefix):
                 entry = next((p for p in PUZZLES if p.family == name and p.key in self.adapters), None)
@@ -61,6 +62,8 @@ class PuzzleSuite:
             return True
         for family in ('word_arcade', 'social_arcade'):
             keys = {p.key for p in PUZZLES if p.family == family}
+            if family == 'social_arcade':
+                keys.add('kimim_ben_legacy')
             relevant = [row for row in routes if puzzle_key_from_storage(row.get('game_type','')) in keys]
             if not relevant:
                 continue
@@ -87,6 +90,17 @@ class PuzzleSuite:
         keys = [key for key in self.adapters if key in TEXT_PUZZLE_KEYS]
         batch = getattr(self.repository, 'list_active_puzzle_routes', None)
         rows = await batch(chat_id, thread_id, user_id) if callable(batch) else None
+        identity = self.adapters.get('kimim_ben')
+        if identity is not None:
+            identity_storage = 'kimim_ben_v2' if thread_id is None else f'kimim_ben_v2_t{thread_id}'
+            state = (next((row.get('state') for row in rows if row.get('game_type') == identity_storage), None)
+                     if rows is not None else
+                     await identity.service.current(chat_id=chat_id, thread_id=thread_id))
+            if state and state.get('phase') == 'playing':
+                target = getattr(message, 'reply_to_message', None)
+                if target and int(getattr(target, 'message_id', 0)) != int(state.get('panel_message_id') or 0):
+                    return False
+                return bool(await identity.on_text(update, context, text))
         if rows is not None:
             by_key = {puzzle_key_from_storage(row['game_type']): row['state'] for row in rows}
             states = [by_key.get(key) for key in keys]

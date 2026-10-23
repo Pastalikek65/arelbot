@@ -437,6 +437,9 @@ class Orchestrator:
         from src.services.tile2048_service import Tile2048Service
         from src.handlers.clue_arcade import ClueArcadeHandler
         from src.services.clue_arcade_service import ClueArcadeService
+        from src.handlers.identity_game_handler import IdentityGameHandler
+        from src.services.identity_game_service import IdentityGameService
+        from src.features.identity_catalog import load_cards
         puzzle_adapters = {
             "word": WordPuzzlesHandler(WordPuzzlesService(self.data_port, leaderboard=self.leaderboard_service, economy=self.economy_service), sudo_manager=self.sudo_manager, authorization=getattr(self, "telegram_authorization", None)),
             "grid": GridPuzzlesHandler(GridPuzzlesService(self.data_port, leaderboard=self.leaderboard_service, economy=self.economy_service), sudo_manager=self.sudo_manager, authorization=getattr(self, "telegram_authorization", None)),
@@ -455,6 +458,13 @@ class Orchestrator:
             puzzle_adapters[family] = adapter
             setattr(self, family + "_handler", adapter)
             setattr(self.message_handler, family + "_handler", adapter)
+        self.identity_game_handler = IdentityGameHandler(
+            IdentityGameService(self.data_port, cards=load_cards(strict=False, minimum_per_category=1),
+                                leaderboard=self.leaderboard_service,
+                                economy=self.economy_service),
+            sudo_manager=self.sudo_manager,
+            authorization=getattr(self, "telegram_authorization", None))
+        puzzle_adapters["identity_game"] = self.identity_game_handler
         from src.services.playing_card_ui import load_sticker_ids as load_playing_card_ids
         from src.services.card_table_inline_service import CardTableInlineService
         from src.services.batak_inline_service import BatakInlineService
@@ -478,7 +488,9 @@ class Orchestrator:
             defer_delivery=batak_delivery_failed)
         self.command_handler.batak_inline_service = self.batak_inline_service
         self.callback_handler.batak_inline_service = self.batak_inline_service
-        self.puzzle_suite = PuzzleSuite({p.key: puzzle_adapters[p.family] for p in PUZZLES}, repository=self.data_port)
+        puzzle_routes = {p.key: puzzle_adapters[p.family] for p in PUZZLES}
+        puzzle_routes["kimim_ben_legacy"] = puzzle_adapters["social_arcade"]
+        self.puzzle_suite = PuzzleSuite(puzzle_routes, repository=self.data_port)
         for surface in (self.command_handler, self.callback_handler, self.message_handler, self.command_handler.game_runtime):
             surface.puzzle_suite = self.puzzle_suite
         from src.services.board_panel_service import BoardPanelService
@@ -1626,7 +1638,7 @@ class Orchestrator:
             return True
         for prefix, name in (("sp_", "spy_handler"), ("vp_", "vampire_handler"),
                              ("wa_", "word_arcade_handler"), ("sa_", "social_arcade_handler"),
-                             ("ct_", "card_table_handler")):
+                             ("ct_", "card_table_handler"), ("kb_", "identity_game_handler")):
             adapter = getattr(self, name, None)
             if payload.startswith(prefix) and adapter:
                 return await adapter.deep_link(update, context, payload)

@@ -100,6 +100,7 @@ def test_config_builds_an_authenticating_uri_from_the_application_credentials(mo
 
     try:
         with monkeypatch.context() as patch:
+            patch.setenv("PYTHON_DOTENV_DISABLED", "1")
             patch.setenv("MONGO_APP_USERNAME", "arel_app")
             patch.setenv("MONGO_APP_PASSWORD", "app-secret")
             patch.delenv("MONGODB_URI", raising=False)
@@ -126,6 +127,7 @@ def test_config_fallback_never_uses_the_administrative_account(monkeypatch):
 
     try:
         with monkeypatch.context() as patch:
+            patch.setenv("PYTHON_DOTENV_DISABLED", "1")
             patch.setenv("MONGO_ROOT_USERNAME", "areladmin")
             patch.setenv("MONGO_ROOT_PASSWORD", "root-secret")
             patch.delenv("MONGO_APP_USERNAME", raising=False)
@@ -188,6 +190,7 @@ def test_config_module_imports_with_a_password_with_a_reserved_character(monkeyp
 
     try:
         with monkeypatch.context() as patch:
+            patch.setenv("PYTHON_DOTENV_DISABLED", "1")
             patch.setenv("MONGO_APP_USERNAME", "arel_app")
             patch.setenv("MONGO_APP_PASSWORD", "app@secret")
             patch.delenv("MONGODB_URI", raising=False)
@@ -247,6 +250,9 @@ def test_worker_with_provider_embeddings_requires_an_ai_key(monkeypatch):
     monkeypatch.setattr(Config, "IAMHC_KEY", None)
     monkeypatch.setattr(Config, "CLEANAPIS_KEY", None)
     monkeypatch.setattr(Config, "NINEROUTER_KEY", None)
+    monkeypatch.setattr(Config, "EVREN_KEY", None)
+    monkeypatch.setattr(Config, "NVIDIA_KEY", None)
+    monkeypatch.setattr(Config, "CLOUDFLARE_ACCOUNTS", [])
     with pytest.raises(ValueError, match="RAG embeddings"):
         Config.validate()
 
