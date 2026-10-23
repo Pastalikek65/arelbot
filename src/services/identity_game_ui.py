@@ -67,7 +67,7 @@ def group_text(state: dict, *, cards=()) -> str:
     lines = [title, f"{mode} modu · {category}"]
     if phase == "setup":
         lines.append("Modu ve kategoriyi seç, ardından başlat. Katılma zorunluluğu yok.")
-    else:
+    elif view["round_no"] > 0:
         lines.append(f"Tur {view['round_no']}")
     if phase == "awaiting_card":
         lines.append("Anlatıcının gizli kartı özel sohbetine gönderiliyor. Süre kart tesliminden sonra başlar.")
@@ -93,7 +93,7 @@ def group_text(state: dict, *, cards=()) -> str:
         lines.append(f"Süre bitti · cevap: <b>{escape(view['result_answer'] or '')}</b>")
         lines.append("Yeni tur için düğmeye bas.")
     elif phase == "finished":
-        lines.append("Oyun sona erdi.")
+        lines.append("Kurulum iptal edildi." if view["round_no"] == 0 else "Oyun sona erdi.")
     if view["scores"]:
         ranking = sorted(view["scores"].items(), key=lambda item: (-item[1], int(item[0])))[:5]
         lines.append("🏆 " + " · ".join(

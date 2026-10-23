@@ -27,3 +27,13 @@ def test_scoreboard_uses_player_names_instead_of_numeric_ids():
     text = ui.group_text(state, cards=[CARD])
     assert "Ece: 6" in text
     assert "Deniz: 2" in text
+
+
+def test_cancelled_setup_has_no_zero_round_label():
+    setup = game.new(chat_id=-100, thread_id=None, owner_id=4, now=100)
+    cancelled = game.stop(setup, user_id=4, moderator=False, now=101)
+
+    text = ui.group_text(cancelled)
+
+    assert "Kurulum iptal edildi." in text
+    assert "Tur 0" not in text

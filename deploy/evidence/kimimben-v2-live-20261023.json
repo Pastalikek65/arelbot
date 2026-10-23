@@ -11,6 +11,7 @@
     "failed": 0,
     "game_slot_uno_mapping_regression": "passed"
   },
+  "post_acceptance_ui_regression": "cancelled_setup_no_zero_round_9_focused_tests_passed",
   "live_checks": {
     "bot_mode_first_clue_and_timed_second_clue": "passed",
     "bot_mode_wrong_guess_silent": "passed",
