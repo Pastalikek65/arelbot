@@ -1,0 +1,37 @@
+{
+  "feature": "kimim_ben_v2",
+  "date": "2026-10-23",
+  "scope": "production_two_account_telegram_test",
+  "group_chat_id": -1004323938202,
+  "initial_release": "2026.10.23-kimimben-v2-1",
+  "initial_release_health": "passed_all_services",
+  "local_automated": {
+    "passed": 3504,
+    "skipped": 19,
+    "failed": 0,
+    "game_slot_uno_mapping_regression": "passed"
+  },
+  "live_checks": {
+    "bot_mode_first_clue_and_timed_second_clue": "passed",
+    "bot_mode_wrong_guess_silent": "passed",
+    "bot_mode_correct_guess_and_five_points": "passed",
+    "human_mode_celebrity_photo_protected_dm": "passed",
+    "human_mode_photo_absent_from_group_panel": "passed",
+    "second_account_correct_guess": "passed",
+    "winner_new_narrator_and_narrator_two_points": "passed",
+    "second_account_new_round_dm": "user_confirmed",
+    "former_narrator_photo_button_denied": "passed",
+    "former_narrator_no_new_dm": "passed",
+    "round_timeout_answer_and_volunteer_button": "passed",
+    "volunteer_new_round_private_photo": "passed",
+    "repeat_command_reuses_active_panel": "passed",
+    "parallel_uno_start_blocked": "passed",
+    "uno_opens_after_identity_finish": "passed",
+    "test_games_closed": "passed"
+  },
+  "privacy_transport": "protected_direct_message_only",
+  "group_ephemeral_photo": "not_used_because_recipient_privacy_could_not_be_guaranteed",
+  "card_source_governance": "pending_per_file_attribution_review",
+  "unrelated_phase9_live_mutation_monitoring": "NOT_RUN",
+  "github_publication": "NOT_RUN"
+}

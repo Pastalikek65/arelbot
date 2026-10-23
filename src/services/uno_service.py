@@ -60,6 +60,10 @@ class UnoService:
             await saver(int(chat_id), self.GAME_TYPE, state)
         except UnoError:
             raise
+        except ValueError as exc:
+            if str(exc) == "game_slot_busy":
+                raise UnoError("UNO_GAME_SLOT_BUSY") from None
+            raise UnoError("UNO_STORAGE_UNAVAILABLE") from None
         except Exception:
             raise UnoError("UNO_STORAGE_UNAVAILABLE") from None
 

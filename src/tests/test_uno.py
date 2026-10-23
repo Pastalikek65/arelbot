@@ -320,6 +320,31 @@ async def test_opening_uno_in_another_forum_topic_does_not_replace_its_panel():
 
 
 @pytest.mark.asyncio
+async def test_uno_reports_another_active_group_game_instead_of_storage_failure():
+    from types import SimpleNamespace
+    from unittest.mock import AsyncMock
+
+    from src.handlers.command_handler import CommandHandler
+
+    class BusyGameDb(MemoryGameDb):
+        async def save_game_state(self, chat_id, game_type, state):
+            raise ValueError("game_slot_busy")
+
+    db = BusyGameDb()
+    service = UnoService(db, ruleset="legacy")
+    message = SimpleNamespace(message_thread_id=None, reply_text=AsyncMock())
+    update = SimpleNamespace(effective_chat=SimpleNamespace(id=-100, type="supergroup"),
+                             effective_user=SimpleNamespace(id=1, first_name="Bir"),
+                             effective_message=message, message=message)
+    handler = CommandHandler(SimpleNamespace(), SimpleNamespace(), None, None,
+                             data_port=db, uno_service=service)
+
+    await handler.handle_uno_command(update, SimpleNamespace(args=[]))
+
+    message.reply_text.assert_awaited_once_with("Bu grupta başka bir oyun açık; önce onu bitirin.")
+
+
+@pytest.mark.asyncio
 async def test_owner_closes_active_uno_with_bitir_command():
     from types import SimpleNamespace
     from unittest.mock import AsyncMock

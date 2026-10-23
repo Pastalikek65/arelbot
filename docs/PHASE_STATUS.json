@@ -17,14 +17,14 @@
     "catalog_registered_games": 40
   },
   "identity_game_v2": {
-    "status": "release_candidate_local_verified_live_pending",
-    "current_step": "visual_narrator_game_local_validation",
-    "current_step_live_accepted": false,
-    "current_step_evidence": "deploy/evidence/kimimben-v2-local-20261023.json",
+    "status": "deployed_two_account_live_verified_dm_only",
+    "current_step": "visual_narrator_game_live_acceptance",
+    "current_step_live_accepted": true,
+    "current_step_evidence": "deploy/evidence/kimimben-v2-live-20261023.json",
     "catalog_cards": {"profession": 60, "celebrity": 60},
     "private_card_delivery": "protected_direct_message_only",
-    "server_deployment": "NOT_RUN",
-    "telegram_two_account_acceptance": "NOT_RUN",
+    "server_deployment": "2026.10.23-kimimben-v2-1 healthy",
+    "telegram_two_account_acceptance": "passed_bot_human_private_delivery_denial_timeout_volunteer_scoring",
     "github_publication": "waiting_for_explicit_user_request"
   },
   "evidence_contracts": [

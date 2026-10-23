@@ -2273,6 +2273,7 @@ class CommandHandler:
         except UnoError as exc:
             messages = {
                 "UNO_ACTIVE": "bu grupta zaten açık bir UNO masası var",
+                "UNO_GAME_SLOT_BUSY": "Bu grupta başka bir oyun açık; önce onu bitirin.",
                 "UNO_STORAGE_UNAVAILABLE": "UNO masası kaydedilemedi; veri deposu hazır değil",
                 "UNO_OWNER_ONLY": "UNO masasını kurucu veya grup yöneticisi kapatabilir.",
             }
