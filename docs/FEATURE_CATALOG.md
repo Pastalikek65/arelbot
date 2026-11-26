@@ -2,6 +2,8 @@
 
 | Key | Komutlar | Kategori | Kaynak | Durum |
 |---|---|---|---|---|
+| `cooking` | `/tarif`, `/rastgeletarif`, `/gununtarifi`, `/gununmenusu` | Yaşam | Lezzet / Arda'nın Mutfağı | Robots kontrollü, önbellekli, bağlantısız tarif ve menü |
+| `persistent_group_memory` | `/gruphafiza`, `/clear` | Grup | Grup kapsamında MongoDB | Yalnız açıkça etkinleştirilen gruplar; kişi/konu bazlı kalıcı geri çağırma |
 | `city_directory` | `/sehir`, `/plaka`, `/telefon`, `/ilce`, `/sehirler` | Türkiye | Yerel snapshot | Aktif |
 | `pharmacy` | `/eczane` | Türkiye | Provider | Aktif — schema/cache/health |
 | `fuel` | `/akaryakit` | Finans | Provider | Aktif — schema/cache/health |

@@ -64,7 +64,7 @@ def test_chat_engine_applies_configured_task_routes(monkeypatch):
     router = engine._build_ai_router()
 
     assert router.routes["chat"] == ["freemodel"]
-    assert router.routes["vision"] == ["groq"]
+    assert router.routes["vision"] == ["nvidia", "groq"]
     assert router.routes["transcribe"] == ["cerebras"]
     # Tasks without an explicit preference retain the configured provider set.
     assert set(router.routes["summary"]) == {
@@ -112,7 +112,7 @@ def test_chatgpt_plan_is_first_for_text_and_excluded_from_media_routes(monkeypat
 
     assert router.routes["chat"] == ["openai", "evren", "nvidia"]
     assert router.routes["fast"] == ["openai", "evren", "nvidia"]
-    assert router.routes["vision"] == ["evren", "nvidia"]
+    assert router.routes["vision"] == ["nvidia", "evren"]
     assert router.providers["openai"].model == "gpt-5.6-luna"
 
 

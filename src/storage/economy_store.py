@@ -464,6 +464,8 @@ class EconomyStore:
                 return False
             if purchase_item is not None and purchase_item in (document or {}).get("inventory", []):
                 return False
+            if document is None and direction == "debit":
+                return False
             receipts = dict((document or {}).get("receipts") or {})
             before_bytes = _receipt_size(receipts)
             entry_bytes = _receipt_size({receipt_key: receipt}) - _receipt_size({})
@@ -514,7 +516,7 @@ class EconomyStore:
                 return True
             if direction == "debit":
                 current = await collection.find_one(account, {"_id": 0, "balance": 1})
-                if current is not None and int(current.get("balance") or 0) < amount:
+                if current is None or int(current.get("balance") or 0) < amount:
                     return False
         raise RuntimeError("economy_account_conflict")
 

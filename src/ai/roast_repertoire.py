@@ -39,7 +39,7 @@ _CAPITULATION = re.compile(
     r"saygılı\s+bir\s+dille)",
     re.IGNORECASE,
 )
-_PROFANITY = re.compile(r"\b(?:sik\w*|bok\w*|göt\w*|sıç\w*|yarra\w*|amk)\b", re.IGNORECASE)
+_PROFANITY = re.compile(r"\b(?:sik\w*|bok\w*|göt\w*|sıç\w*|yarra\w*|amk|am(?:ına|ını)\s+koy\w*)\b", re.IGNORECASE)
 _AWKWARD_COMPOUND = re.compile(r"siktiri?bok", re.IGNORECASE)
 
 
@@ -73,11 +73,25 @@ def roast_repertoire_instruction(user_text: str, recent_turns: int = 0) -> str:
     key = f"{max(0, int(recent_turns))}:{str(user_text or '')[:4096]}".encode()
     seed = int.from_bytes(hashlib.sha256(key).digest()[:8], "big")
     rng = random.Random(seed)
-    phrases = rng.sample(ROAST_PHRASES, 3)
-    saying = rng.choice(ROAST_SAYINGS)
+    technique = rng.choice((
+        "Mesajdaki somut çelişkiyi tek bir beklenmedik karşılaştırmayla yakala",
+        "Özgüven ile ortaya çıkan sonuç arasındaki uçurumu büyüt",
+        "Cansız bir ayrıntıyı konuşturup bu duruma isyan ettir",
+        "Kullanıcının bahanesini gerçek bir meslek veya kurum gibi ele alıp absürtleştir",
+        "Mesajdaki zaman, miktar veya emek ayrıntısını tersine çevir",
+        "Bir deyimi bu olayın ayrıntısına göre boz; açıklama yapmadan lafı bitir",
+        "Önce normal görünen bir gözlem kur, son birkaç kelimede ters köşe yap",
+        "İddiayı gerçek sonuçla yan yana koy; kısa ve dobra bir küfürlü nükte çıkar",
+    ))
+    anchor = rng.choice((
+        "amına koyduğumun", "götünden uydurmak", "sikindirik", "siktir", "sikik",
+        "sıçıp sıvamak", "götü tutuşmak", "yarrağı yemek", "bokunu çıkarmak",
+        "amına koyayım", "götüyle düşünmek", "sikimsonik",
+    ))
     return (
-        "ROAST REPERTUVARI: Bu tur için olası kelime/deyim aileleri: "
-        + "; ".join(phrases) + ". Atasözü uyarlaması ritmi: " + saying + ". "
-        "Bunları aynen ezberden tekrar etme; kullanıcının anlattığı duruma uyan özgün ve kısa bir taşlamaya dönüştür. "
-        "Gerçek bir atasözü diye sunma."
+        "ROAST REPERTUVARI: Bu tur için anlatım tekniği: " + technique + ". "
+        "Bu tur için olası küfür/deyim ailesi: " + anchor + ". "
+        "Bu zorunlu bir kelime listesi veya hazır yanıt değildir. Konuya uymuyorsa başka doğal ifade kullan; "
+        "mesajdaki ayrıntıya bağlı özgün bir benzetme ve doğal küfür bul. "
+        "Aynı atasözünü veya aynı küfürlü tamlamayı sırf örneklerde bulunduğu için tekrarlama."
     )

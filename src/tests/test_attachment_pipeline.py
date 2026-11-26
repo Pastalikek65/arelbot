@@ -95,3 +95,40 @@ def test_attachment_validation_rejects_oversized_input(monkeypatch):
     with pytest.raises(AttachmentJobError) as error:
         AttachmentProcessingService.validate("voice", 11)
     assert error.value.code == "attachment_too_large"
+
+@pytest.mark.asyncio
+async def test_vision_worker_renders_math_without_raw_markup():
+    class MathVision:
+        async def analyze_image(self, *args):
+            return r'**Çözüm:** \(\frac{2}{3} + \frac{1}{3} = 1\) ve 2 \times 3 = 6'
+    service = AttachmentProcessingService(vision_service=MathVision(), database=None)
+    service.bot = FakeBot()
+    service._edit_status = lambda *args: _no_op()
+    service._deliver = lambda payload, kind, send: send()
+    await service._process_vision({'chat_id':1,'user_id':2,'reply_to_message_id':4}, 'test.jpg')
+    text = service.bot.sent[0][1]['text']
+    assert '**' not in text and '\\frac' not in text and '\\times' not in text
+    assert '2/3' in text and '×' in text
+
+async def _no_op():
+    pass
+
+
+@pytest.mark.asyncio
+async def test_voice_synthesis_failure_delivers_text_and_cleans_temp(tmp_path, monkeypatch):
+    from unittest.mock import AsyncMock
+    monkeypatch.setattr(Config, "TTS_OUTPUT_DIR", str(tmp_path))
+    service = AttachmentProcessingService(
+        stt_service=SimpleNamespace(transcribe_or_respond=AsyncMock(return_value="**Merhaba**")),
+        tts_service=SimpleNamespace(synthesize=AsyncMock(side_effect=RuntimeError("unavailable"))),
+    )
+    service.bot = FakeBot()
+    service._edit_status = AsyncMock()
+    async def deliver(payload, kind, send):
+        await send()
+    service._deliver = deliver
+    payload = {"job_id": "voice-1", "chat_id": 1, "user_id": 2, "reply_to_message_id": 3}
+    await service._process_voice(payload, "voice.ogg")
+    assert service.bot.sent[0][1]["text"] == "<b>Merhaba</b>"
+    assert payload["output_type"] == "telegram_html"
+    assert list(tmp_path.iterdir()) == []

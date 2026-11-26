@@ -53,6 +53,7 @@ class ServiceCircuitOpenError(KeyManagerError):
 
 
 class ServiceType(Enum):
+    RIVER = 'river'
     OPENAI = "openai"
     HRMN = "hrmn"
     GROQ = "groq"
@@ -86,6 +87,7 @@ class KeyManager:
             # ChatGPT plan OAuth credentials live in a dedicated protected
             # file and are never represented as API keys.
             ServiceType.OPENAI: [],
+            ServiceType.RIVER: self._maybe_decrypt([Config.RIVER_API_KEY]) if Config.RIVER_API_KEY else [],
             ServiceType.HRMN: self._maybe_decrypt([Config.HRMN_API_KEY]) if Config.HRMN_API_KEY else [],
             ServiceType.FREEMODEL: self._maybe_decrypt([Config.FREEMODEL_KEY]) if Config.FREEMODEL_KEY else [],
             ServiceType.GROQ: self._maybe_decrypt(Config.GROQ_KEYS),
@@ -113,6 +115,7 @@ class KeyManager:
         # Track current index
         self.current_indices = {
             ServiceType.OPENAI: 0,
+            ServiceType.RIVER: 0,
             ServiceType.HRMN: 0,
             ServiceType.FREEMODEL: 0,
             ServiceType.GROQ: 0,
@@ -130,6 +133,7 @@ class KeyManager:
         
         self.key_statuses: Dict[ServiceType, Dict[str, KeyStatus]] = {
             ServiceType.OPENAI: {},
+            ServiceType.RIVER: {k: KeyStatus.ACTIVE for k in self.keys[ServiceType.RIVER]},
             ServiceType.HRMN: {k: KeyStatus.ACTIVE for k in self.keys[ServiceType.HRMN]},
             ServiceType.FREEMODEL: {k: KeyStatus.ACTIVE for k in self.keys[ServiceType.FREEMODEL] if k},
             ServiceType.GROQ: {k: KeyStatus.ACTIVE for k in self.keys[ServiceType.GROQ] if k},
@@ -146,6 +150,7 @@ class KeyManager:
         }
         
         self.exhaustion_times: Dict[ServiceType, Dict[str, float]] = {
+            ServiceType.RIVER: {},
             ServiceType.HRMN: {},
             ServiceType.OPENAI: {},
             ServiceType.GROQ: {},

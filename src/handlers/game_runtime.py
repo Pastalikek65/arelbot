@@ -34,6 +34,8 @@ class GameRuntime:
         self._lock = asyncio.Lock()
         self._game_locks = weakref.WeakValueDictionary()
         self._capacity = asyncio.Semaphore(4)
+        self._retry_after: dict[tuple[str, int], float] = {}
+        self._failure_counts: dict[tuple[str, int], int] = {}
         self.processed = 0
         self.delivery_failures = 0
 
@@ -75,6 +77,12 @@ class GameRuntime:
         # A public panel lease must not delay their clocks, private hands or scores.
         if not puzzle_key and float(row.get("state", {}).get("delivery_retry_at", 0)) > time.time():
             return
+        has_durable_backoff = bool(
+            puzzle_key or row["game_type"] in {"connect4", "tictactoe", "gomoku", "chess", "guess_age", "uno"}
+        )
+        retry_key = (str(row["game_type"]), chat_id)
+        if not has_durable_backoff and self._retry_after.get(retry_key, 0.0) > time.time():
+            return
         async with self._capacity, self._game_lock(row["game_type"], chat_id):
             try:
                 if row["game_type"] in {"connect4", "tictactoe", "gomoku", "chess"} and self.board_panels:
@@ -107,7 +115,16 @@ class GameRuntime:
                             game_id=pending['game_id'], message_id=message_id)
                 elif str(row['game_type']).startswith('blackjack:') and self.blackjack:
                     user_id = int(str(row['game_type']).split(':', 1)[1])
-                    await self.blackjack.resume_pending(chat_id=chat_id, user_id=user_id)
+                    try:
+                        await self.blackjack.resume_pending(chat_id=chat_id, user_id=user_id)
+                    except ValueError as exc:
+                        if str(exc) == "insufficient_balance":
+                            logger.info("Blackjack pending bet cleared due to insufficient balance chat=%s user=%s", chat_id, user_id)
+                            self._retry_after.pop(retry_key, None)
+                            self._failure_counts.pop(retry_key, None)
+                            self.processed += 1
+                            return
+                        raise
                     pending = await self.blackjack.claim_terminal_panel(chat_id=chat_id, user_id=user_id)
                     if pending:
                         payload = {'chat_id': chat_id, 'text': sanitize_html(str(pending['terminal_text'])),
@@ -164,9 +181,15 @@ class GameRuntime:
                             chat_id=chat_id, thread_id=thread_id, round_id=str(current["round_id"]),
                             expected_version=int(current["version"]),
                         )
+                self._retry_after.pop(retry_key, None)
+                self._failure_counts.pop(retry_key, None)
                 self.processed += 1
             except Exception as error:
                 self.delivery_failures += 1
+                if not has_durable_backoff:
+                    failures = self._failure_counts.get(retry_key, 0) + 1
+                    self._failure_counts[retry_key] = failures
+                    self._retry_after[retry_key] = time.time() + min(60.0, 5.0 * (2 ** min(failures - 1, 4)))
                 if row["game_type"] in {"connect4", "tictactoe", "gomoku", "chess"}:
                     defer = getattr(self.repository, "defer_board_recovery", None)
                     if callable(defer):
@@ -180,7 +203,7 @@ class GameRuntime:
                         await service.defer_delivery(chat_id)
                     except Exception:
                         pass
-                logger.warning("Game runtime operation failed: %s", type(error).__name__)
+                logger.warning("Game runtime operation failed game=%s: %s", row["game_type"], type(error).__name__)
 
     async def _age(self, bot, chat_id):
         await self.guess_age.settle_scores(chat_id)

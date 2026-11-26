@@ -166,7 +166,13 @@ class AIProviderRouter:
                         reserve = max(remaining / 2, tail_slot * available_tail)
                         per_provider = min(per_provider, remaining - reserve)
                     if task == "fast":
-                        per_provider = min(per_provider, remaining/max(1,len(names)-index))
+                        if index == 0 and getattr(provider, "prefer_primary_fast_budget", False):
+                            # A pinned primary should not fail after 1/n of the fast budget just
+                            # because many backups exist. Retain a small real outage reserve.
+                            reserve = min(2.0, max(0.05, remaining * 0.25)) if available_tail else 0.0
+                            per_provider = min(per_provider, max(0.01, remaining - reserve))
+                        else:
+                            per_provider = min(per_provider, remaining/max(1,len(names)-index))
                     result = await asyncio.wait_for(call, timeout=min(float(per_provider), remaining))
                 elapsed = time.perf_counter() - started
                 self.metrics.inc("ai_provider_success_total")

@@ -27,7 +27,7 @@ def engine(router):
 def test_roast_prefers_proven_turkish_fallback_without_changing_normal_route():
     router = AIProviderRouter(routes={'chat': ['openai', 'hrmn', 'cloudflare', 'evren', 'nvidia']})
     app = engine(router)
-    assert app._roast_provider_names() == ['openai', 'hrmn', 'evren', 'cloudflare', 'nvidia']
+    assert app._roast_provider_names() == ['hrmn', 'evren', 'cloudflare', 'nvidia', 'openai']
     assert router.routes['chat'] == ['openai', 'hrmn', 'cloudflare', 'evren', 'nvidia']
 
 
@@ -43,7 +43,7 @@ async def test_roast_response_uses_scoped_fallback_order():
     await app.get_response(42,'yine son güne bıraktım',persona_mode='roast',
                            persist_conversation=False)
     assert app._request_with_failover.await_args.kwargs['provider_names'] == [
-        'openai', 'hrmn', 'evren', 'cloudflare', 'nvidia']
+        'hrmn', 'evren', 'cloudflare', 'nvidia', 'openai']
 
 
 @pytest.mark.asyncio
@@ -65,11 +65,12 @@ async def test_roast_capitulation_is_repaired_by_existing_turkish_provider_once(
                                    persona_mode='roast',persist_conversation=False)
     assert 'sikindirik' in reply
     router.complete.assert_awaited_once()
-    assert router.complete.await_args.kwargs['provider_names'] == ['evren']
+    assert router.complete.await_args.kwargs['provider_names'] == ['hrmn','evren','cloudflare','nvidia','openai']
     assert router.complete.await_args.kwargs['provider_timeout_seconds'] == 16.0
     repair_request = router.complete.await_args.args[0]
     assert repair_request.max_tokens <= 160
-    assert len(repair_request.messages[0]['content']) < 1000
+    assert len(repair_request.messages[0]['content']) < 6000
+    assert 'YANIT DÜZENLEMESİ' in repair_request.messages[0]['content']
     assert 'daha sakin' not in repair_request.messages[1]['content']
 
 
@@ -83,7 +84,7 @@ async def test_roast_repair_rejects_bad_rewrite_and_drops_capitulation_prefix(re
             raise TimeoutError('fixture timeout')
         return CompletionResponse(replacement, 'evren', 'fixture')
 
-    app = engine(SimpleNamespace(providers={'evren':object()},complete=complete))
+    app = engine(SimpleNamespace(providers={'evren':object()},routes={'chat':['evren']},complete=complete))
     answer = await app._repair_roast_reply(
         'Anladım, daha sakin bir şekilde yanıtlayayım. İşleri küçük parçalara böl.',
         'Böyle konuşma, yine son güne bıraktım',

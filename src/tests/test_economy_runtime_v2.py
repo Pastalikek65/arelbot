@@ -62,3 +62,31 @@ async def test_blackjack_final_panel_is_recovered_and_acknowledged_only_after_de
     else:
         blackjack.acknowledge_terminal_panel.assert_awaited_once_with(
             chat_id=-100, user_id=7, event_id='synthetic', message_id=42)
+
+
+@pytest.mark.asyncio
+async def test_runtime_clears_insufficient_balance_pending_bet_without_failure():
+    blackjack = SimpleNamespace(
+        resume_pending=AsyncMock(side_effect=ValueError("insufficient_balance")),
+        claim_terminal_panel=AsyncMock(return_value=None),
+    )
+    runtime = GameRuntime(SimpleNamespace(), blackjack=blackjack)
+    row = {'chat_id': -100, 'game_type': 'blackjack:7', 'state': {'status': 'pending_bet'}}
+    await runtime._process(SimpleNamespace(), row)
+    assert runtime.delivery_failures == 0
+    assert runtime.processed == 1
+    blackjack.claim_terminal_panel.assert_not_called()
+
+
+@pytest.mark.asyncio
+async def test_runtime_backs_off_failing_blackjack_row():
+    blackjack = SimpleNamespace(
+        resume_pending=AsyncMock(side_effect=RuntimeError("economy_account_conflict")),
+        claim_terminal_panel=AsyncMock(return_value=None),
+    )
+    runtime = GameRuntime(SimpleNamespace(), blackjack=blackjack)
+    row = {'chat_id': -100, 'game_type': 'blackjack:7', 'state': {'status': 'pending_bet'}}
+    await runtime._process(SimpleNamespace(), row)
+    await runtime._process(SimpleNamespace(), row)
+    assert runtime.delivery_failures == 1
+    assert blackjack.resume_pending.await_count == 1

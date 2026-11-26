@@ -10,7 +10,7 @@ _ALLOWED = {"b", "strong", "i", "em", "u", "s", "code", "pre", "blockquote", "tg
 
 class _TelegramHTMLParser(HTMLParser):
     def __init__(self):
-        super().__init__(convert_charrefs=False)
+        super().__init__(convert_charrefs=True)
         self.parts = []
         self._tags = []
 

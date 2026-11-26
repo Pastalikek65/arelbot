@@ -72,3 +72,7 @@ def test_roast_quality_gate_catches_tone_capitulation_without_rejecting_mode_hin
     assert roast_needs_repair(objection, "Bok gibi, boktan iş, yine bok gibi bir gün.")
     assert strip_roast_capitulation(
         "Anladım, daha sakin bir şekilde yanıtlayayım. İşleri küçük parçalara böl.") == "İşleri küçük parçalara böl."
+
+
+def test_roast_quality_gate_recognizes_strong_natural_turkish_profanity():
+    assert not roast_needs_repair("böyle konuşma", "amına koyduğumun takvimi bile senden hızlı karar veriyor")

@@ -6,6 +6,7 @@ import asyncio
 import io
 import logging
 import os
+import re
 import tempfile
 import time
 from collections import defaultdict
@@ -19,9 +20,21 @@ from src.attachments.job_queue import AttachmentJobQueue
 from src.attachments.job_store import AttachmentJobStore
 from src.observability import MetricsRegistry
 from src.jobs.delivery_ledger import JobDeliveryLedger
-from src.security.output_sanitizer import sanitize_html
+from src.security.output_sanitizer import sanitize_html, render_model_html
 
 logger = logging.getLogger(__name__)
+
+
+def _readable_vision_math(text: str) -> str:
+    """Translate common model math markup without altering ordinary text."""
+    text = re.sub(r"\\(?:dfrac|tfrac|frac)\s*\{([^{}]+)\}\s*\{([^{}]+)\}", r"\1/\2", text)
+    text = re.sub(r"\\sqrt\{([^{}]+)\}", r"√(\1)", text)
+    for command, symbol in ((r"\times", "×"), (r"\cdot", "×"), (r"\div", "÷"),
+                            (r"\leq", "≤"), (r"\geq", "≥"), (r"\neq", "≠")):
+        text = text.replace(command, symbol)
+    for delimiter in (r"\(", r"\)", r"\[", r"\]", "$$"):
+        text = text.replace(delimiter, "")
+    return text
 
 
 class AttachmentJobError(RuntimeError):
@@ -171,7 +184,7 @@ class AttachmentProcessingService:
             path, payload.get("caption", ""), payload["chat_id"], payload["user_id"],
             payload.get("user_name", ""), payload.get("username") or None,
         ), timeout=Config.ATTACHMENT_JOB_TIMEOUT_SECONDS)
-        text = sanitize_html(str(result or "Görsel için yanıt üretilemedi."))
+        text = render_model_html(_readable_vision_math(str(result or "Görsel için yanıt üretilemedi.")))
         await self._deliver(payload, "vision", lambda: self.bot.send_message(chat_id=payload["chat_id"], text=text, parse_mode="HTML", reply_to_message_id=payload.get("reply_to_message_id")))
         payload["output_type"] = "telegram_html"
 
@@ -195,7 +208,15 @@ class AttachmentProcessingService:
             os.makedirs(Config.TTS_OUTPUT_DIR, exist_ok=True)
             with tempfile.NamedTemporaryFile(dir=Config.TTS_OUTPUT_DIR, prefix="reply_", suffix=".mp3", delete=False) as handle:
                 output = handle.name
-            output = await self.tts_service.synthesize(response, language="tr", output_path=output)
+            try:
+                output = await self.tts_service.synthesize(response, language="tr", output_path=output)
+            except Exception:
+                logger.warning("Voice synthesis unavailable; delivering text instead")
+                await self._deliver(payload, "voice_text", lambda: self.bot.send_message(
+                    chat_id=payload["chat_id"], text=render_model_html(response), parse_mode="HTML",
+                    reply_to_message_id=payload.get("reply_to_message_id")))
+                payload["output_type"] = "telegram_html"
+                return
             with open(output, "rb") as voice_file:
                 await self._deliver(payload, "voice", lambda: self.bot.send_voice(chat_id=payload["chat_id"], voice=voice_file, caption=response[:200], reply_to_message_id=payload.get("reply_to_message_id")))
             payload["output_type"] = "telegram_voice"

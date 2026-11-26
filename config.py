@@ -96,6 +96,8 @@ def validate_database_password(password: str, *, label: str) -> None:
 
 
 class Config:
+    # Explicitly enabled group conversation recall; empty for every other deployment.
+    GROUP_PERSISTENT_MEMORY_CHAT_IDS = frozenset(int(v.strip()) for v in os.getenv("GROUP_PERSISTENT_MEMORY_CHAT_IDS", "").split(",") if v.strip().lstrip("-").isdigit())
     TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN")
     TELEGRAM_MODE = os.getenv("TELEGRAM_MODE", "polling").lower()
     WEBHOOK_URL = os.getenv("WEBHOOK_URL")
@@ -154,6 +156,10 @@ class Config:
     CLOUDFLARE_ACCOUNTS: List[str] = [k.strip() for k in os.getenv("CLOUDFLARE_ACCOUNTS", "").split(",") if k.strip()]
     CLOUDFLARE_CHAT_MODEL = os.getenv("CLOUDFLARE_CHAT_MODEL", "@cf/openai/gpt-oss-120b").strip()
     HRMN_API_KEY = os.getenv("HRMN_API_KEY", "").strip()
+    RIVER_API_KEY = os.getenv('RIVER_API_KEY','').strip()
+    RIVER_URL = 'https://api.river.ai/v1'
+    RIVER_CHAT_MODEL = 'deepseek-ai/DeepSeek-V4.1-Flash-1017'
+    RIVER_CHAT_TIMEOUT_SECONDS = 12.0
     HRMN_URL = os.getenv("HRMN_URL", "https://api.hrmn.tr/v1").rstrip("/")
     HRMN_CHAT_MODEL = "deepseek-v4.1-flash-1017"
     HRMN_IMAGE_MODELS = ("image5", "image4_ultra", "image4", "image3_fast", "image3")
@@ -477,7 +483,7 @@ class Config:
         has_ai_provider_key = bool(
             cls.FREEMODEL_KEY or cls.GROQ_KEYS or cls.GEMINI_KEYS or cls.CEREBRAS_KEYS
             or cls.IAMHC_KEY or cls.EVREN_KEY or cls.NINEROUTER_KEY
-            or cls.NVIDIA_KEY or cls.CLOUDFLARE_ACCOUNTS
+            or cls.NVIDIA_KEY or cls.CLOUDFLARE_ACCOUNTS or cls.RIVER_API_KEY
         )
         if not has_ai_provider_key and cls.APP_ROLE != "worker":
             missing.append("at least one AI provider key")

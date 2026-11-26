@@ -1370,6 +1370,20 @@ production_signoff="required",
         state_key="kimim_ben_v2" if puzzle.key == "kimim_ben" else puzzle.key,
     ) for puzzle in PUZZLES)
 
+    definitions += (
+        FeatureDefinition(key='cooking',category='yasam',commands=('tarif','rastgeletarif','gununtarifi','gununmenusu'),
+            input_model='recipe_query',output_type='telegram_html',provider_key='recipe_scraper',cache_ttl_seconds=0,
+            freshness_sla_seconds=86400,timeout_ms=45000,cost_class='network',rate_limit_per_minute=12,
+            audit_policy='public_recipe_metadata',source_name='Lezzet ve Arda\'nın Mutfağı tarif verileri',
+            source_url='https://www.lezzet.com.tr/yemek-tarifleri',source_terms_url='https://www.lezzet.com.tr/gizlilik-politikamiz',
+            source_license='Public recipe facts; no photos, comments or editorial introductions',
+            attribution_required=True,source_governance='approved',robots_policy='allowed',terms_review='approved',production_signoff='approved'),
+        FeatureDefinition(key='persistent_group_memory',category='grup',commands=('gruphafiza',),provider_kind='local',
+            provider_key=None,cache_ttl_seconds=0,freshness_sla_seconds=0,
+            cost_class='local',permission='group_admin',timeout_ms=3000,audit_policy='group_memory_controls',
+            source_name='Opt-in scoped group conversation store',source_license='Arelbot',attribution_required=False),
+    )
+
     for definition in definitions:
 
         registry.register_feature(definition, None)

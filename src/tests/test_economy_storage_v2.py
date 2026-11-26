@@ -356,3 +356,21 @@ async def test_store_rejects_positive_debit_and_negative_credit_without_write():
         await store.apply_event(user_id=4, chat_id=-100, event_key="bad:credit",
             delta=-10, direction="credit", amount=10, reason="bad", created_at=NOW)
     assert not collection.documents
+
+
+@pytest.mark.asyncio
+async def test_debit_on_missing_account_returns_false_without_conflict():
+    collection = BSONCollection()
+    store = EconomyStore(_FakeDatabase(collection))
+    accepted = await store.apply_event(
+        user_id=99,
+        chat_id=-100,
+        event_key="99:-100:bet:1",
+        delta=-100,
+        direction="debit",
+        amount=100,
+        reason="blackjack_bet",
+        created_at=NOW,
+    )
+    assert accepted is False
+    assert not collection.documents

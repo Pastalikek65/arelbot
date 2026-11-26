@@ -7,6 +7,7 @@ def test_runtime_local_surfaces_have_one_typed_manifest_entry_each():
     register_runtime_local_features(registry)
 
     expected = {
+        "cooking", "persistent_group_memory",
         "notes",
         "tasks",
         "reminders",

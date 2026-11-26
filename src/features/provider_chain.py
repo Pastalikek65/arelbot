@@ -40,6 +40,7 @@ class ProviderChain:
             raise ValueError("ProviderChain requires at least one provider")
         self.failure_threshold = max(1, int(failure_threshold))
         self.name = name or self.providers[0].name
+        self.refresh_before_stale = bool(getattr(self.providers[0], "refresh_before_stale", False))
         self.capabilities = set().union(*(getattr(provider, "capabilities", set()) for provider in self.providers))
         self.cooldown_seconds = max(1.0, float(cooldown_seconds))
         self._failures: dict[str, int] = defaultdict(int)

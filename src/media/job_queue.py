@@ -9,6 +9,13 @@ from typing import Any, Awaitable, Callable, Dict, Optional
 from src.jobs.retry_policy import RetryPolicy
 from src.security.log_redaction import summarize_exception
 
+try:
+    from redis.exceptions import TimeoutError as _RedisTimeoutError
+
+    _TIMEOUT_ERRORS: tuple[type[BaseException], ...] = (asyncio.TimeoutError, TimeoutError, _RedisTimeoutError)
+except ImportError:
+    _TIMEOUT_ERRORS = (asyncio.TimeoutError, TimeoutError)
+
 logger = logging.getLogger(__name__)
 
 
@@ -48,7 +55,7 @@ class MediaJobQueue:
         else:
             try:
                 import redis.asyncio as redis
-                client = redis.from_url(redis_url, decode_responses=True, socket_connect_timeout=2, socket_timeout=2)
+                client = redis.from_url(redis_url, decode_responses=True, socket_connect_timeout=2, socket_timeout=5)
                 await client.ping()
                 self.redis = client
                 logger.info("Media queue connected to Redis")
@@ -219,9 +226,31 @@ class MediaJobQueue:
                 elif payload:
                     await self.local_queue.put(payload)
                 raise
-            except asyncio.TimeoutError:
-                # Empty local queue poll; this is normal worker idling.
-                continue
+            except _TIMEOUT_ERRORS as exc:
+                # Empty queue poll (Redis BRPOP or local queue); normal worker idling.
+                if payload is None:
+                    continue
+                logger.error(
+                    "Media worker %s failed job=%s (%s)",
+                    index,
+                    payload.get("job_id"),
+                    summarize_exception(exc, label="media_worker"),
+                )
+                code = getattr(exc, "code", "timeout")
+                attempt = self._read_attempt(payload)
+                if self.retry_policy.should_retry(code, attempt):
+                    payload["attempt"] = attempt + 1
+                    payload["status"] = "queued"
+                    await self._set_status(payload, "queued", code)
+                    await asyncio.sleep(self.retry_policy.backoff_seconds(attempt))
+                    if self.redis:
+                        await self.redis.lpush(self.QUEUE_KEY, json.dumps(payload))
+                    else:
+                        await self.local_queue.put(payload)
+                else:
+                    await self._set_status(payload, "failed", code)
+                    if self.store:
+                        await self.store.dead_letter(payload["job_id"], code, payload)
             except Exception as exc:
                 logger.error(
                     "Media worker %s failed job=%s (%s)",

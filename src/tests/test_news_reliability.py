@@ -3,7 +3,7 @@ import httpx
 import pytest
 
 from src.features.contracts import ProviderRequest
-from src.features.providers.rss_news import BreakingNewsRssProvider
+from src.features.providers.rss_news import BreakingNewsRssProvider, RssNewsProvider
 from src.features.runtime import ProviderRuntime
 
 
@@ -52,3 +52,16 @@ async def test_stalled_primary_leaves_runtime_budget_for_backup():
         result = await runtime.fetch(ProviderRequest(operation="news", timeout_seconds=0.6))
     assert len(result.data["items"]) == 2
     assert result.source_url == "https://www.trthaber.com/good.rss"
+
+
+@pytest.mark.asyncio
+async def test_technology_uses_dedicated_feed_and_hides_links():
+    seen = []
+    def transport(request):
+        seen.append(request.url.path)
+        return httpx.Response(200, content=FEED, headers={"content-type": "application/rss+xml"})
+    async with httpx.AsyncClient(transport=httpx.MockTransport(transport)) as client:
+        result = await RssNewsProvider(client=client).fetch(ProviderRequest(operation="news", params={"category": "teknoloji"}))
+    assert seen[0] == "/bilim_teknoloji_articles.rss"
+    assert result.data["items"]
+    assert "https://" not in result.data["content"] and "<a " not in result.data["content"]

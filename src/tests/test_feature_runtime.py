@@ -10,6 +10,8 @@ from src.features.contracts import FeatureDefinition, ProviderHealth, ProviderRe
 from src.features.executor import FeatureExecutor
 from src.features.registry import FeatureRegistry
 from src.features.providers.transport import ProviderTransportError
+from src.features.runtime import ProviderRuntime
+from src.features.provider_chain import ProviderChain
 
 
 class FakeProvider:
@@ -35,6 +37,22 @@ class FakeProvider:
 
     async def health_check(self):
         return ProviderHealth(name=self.name, healthy=not self.fail)
+
+
+@pytest.mark.asyncio
+async def test_refresh_before_stale_fetches_again_and_falls_back_on_failure():
+    provider = FakeProvider()
+    provider.refresh_before_stale = True
+    runtime = ProviderRuntime(ProviderChain([provider]), cache_ttl_seconds=0.01, stale_ttl_seconds=30, attempts=1)
+    request = ProviderRequest(operation="demo")
+    await runtime.fetch(request)
+    await asyncio.sleep(0.03)
+    fresh = await runtime.fetch(request)
+    assert provider.calls == 2 and not fresh.stale
+    await asyncio.sleep(0.03)
+    provider.fail = True
+    stale = await runtime.fetch(request)
+    assert provider.calls == 3 and stale.stale
 
 
 class NormalizingProvider(FakeProvider):

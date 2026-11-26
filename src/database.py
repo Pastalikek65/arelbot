@@ -1454,7 +1454,7 @@ class Database:
             "game_type": game_type,
             "score": score,
             "user_name": user_name,
-            "timestamp": datetime.utcnow()
+            "timestamp": datetime.now(timezone.utc)
         }
         if event_id:
             document["event_id"] = str(event_id)
@@ -1508,7 +1508,7 @@ class Database:
     ) -> bool:
         update = {
             "$inc": {"total_score": score_delta, "games_played": 1},
-            "$set": {"last_played": datetime.utcnow()}
+            "$set": {"last_played": datetime.now(timezone.utc)}
         }
         if user_name:
             update["$set"]["user_name"] = user_name
@@ -2605,6 +2605,54 @@ class Database:
         cursor = self.messages.find(query).sort([("timestamp", -1), ("_id", -1)]).limit(bounded_limit)
         msgs = await cursor.to_list(length=bounded_limit)
         return list(reversed(msgs))
+
+    def _persistent_group_memory(self):
+        from src.storage.persistent_group_memory import PersistentGroupMemoryRepository
+        return PersistentGroupMemoryRepository(Database._db['persistent_group_memory'])
+
+    async def group_memory_enabled(self, chat_id):
+        if int(chat_id) not in Config.GROUP_PERSISTENT_MEMORY_CHAT_IDS or Database._db is None:return False
+        row=await self.chats.find_one({'_id':int(chat_id)})
+        return not row or row.get('persistent_memory_enabled',True) is True
+
+    async def remember_group_turn(self, chat_id, user_id, speaker, content, role='user', *, turn_id=None):
+        if not await self.group_memory_enabled(chat_id):return
+        repo=self._persistent_group_memory()
+        if not getattr(self,'_group_memory_indexes_ready',False):
+            await repo.ensure_indexes();self._group_memory_indexes_ready=True
+        await repo.remember(chat_id,user_id,speaker,content,role,turn_id=turn_id)
+
+    async def get_group_memory_context(self, chat_id, user_id, query):
+        if not await self.group_memory_enabled(chat_id):return ''
+        from src.services.persistent_group_memory import build_memory_context
+        rows=await self._persistent_group_memory().recall(chat_id,user_id,query)
+        labels={int(user_id or 0):'Soran üye'}
+        for row in rows:
+            ident=int(row.get('user_id') or 0)
+            if ident not in labels:labels[ident]=f'Üye {len(labels)+1}'
+            row['speaker']=(f"Arel → {labels[ident]}" if row.get('role')=='assistant' else f"{labels[ident]} ({row.get('speaker','Üye')})")
+        return build_memory_context(rows)
+
+    async def clear_group_memory(self, chat_id, user_id=None):
+        if Database._db is None:return 0
+        return await self._persistent_group_memory().clear(chat_id,user_id)
+
+    async def set_group_memory_enabled(self, chat_id, enabled):
+        if int(chat_id) not in Config.GROUP_PERSISTENT_MEMORY_CHAT_IDS:return False
+        await self.chats.update_one({'_id':int(chat_id)},{'$set':{'persistent_memory_enabled':bool(enabled)}},upsert=True)
+        return True
+
+    async def get_cooking_cache(self,key):
+        if Database._db is None:return None
+        row=await Database._db['cooking_cache'].find_one({'_id':str(key),'expires_at':{'$gt':datetime.now(timezone.utc)}})
+        return row.get('value') if row else None
+
+    async def set_cooking_cache(self,key,value,seconds):
+        if Database._db is None:return
+        collection=Database._db['cooking_cache']
+        if not getattr(self,'_cooking_index_ready',False):
+            await collection.create_index('expires_at',expireAfterSeconds=0);self._cooking_index_ready=True
+        await collection.update_one({'_id':str(key)},{'$set':{'value':value,'expires_at':datetime.now(timezone.utc)+timedelta(seconds=int(seconds))}},upsert=True)
     async def get_recent_messages_with_users(self, chat_id: int, limit: int = 150) -> List[Dict]:
         """Returns recent messages joined with user data (simulating a join)."""
         pipeline = [

@@ -253,6 +253,7 @@ def test_worker_with_provider_embeddings_requires_an_ai_key(monkeypatch):
     monkeypatch.setattr(Config, "EVREN_KEY", None)
     monkeypatch.setattr(Config, "NVIDIA_KEY", None)
     monkeypatch.setattr(Config, "CLOUDFLARE_ACCOUNTS", [])
+    monkeypatch.setattr(Config, "RIVER_API_KEY", None)
     with pytest.raises(ValueError, match="RAG embeddings"):
         Config.validate()
 

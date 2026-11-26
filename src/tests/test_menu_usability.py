@@ -33,7 +33,8 @@ def test_typed_result_does_not_discard_later_display_sections():
     assert "Hava durumu" in rendered
     assert "Bugün: 20 °C" in rendered
     assert "Yarın: yağışlı" in rendered
-    assert rendered.count("Kaynak:") == 1
+    assert "Kaynak:" not in rendered
+    assert "Veri zamanı:" in rendered
 
 
 def test_game_categories_keep_every_existing_game_reachable_with_a_short_home():

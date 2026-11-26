@@ -204,6 +204,23 @@ class MediaHandler:
                 await status.edit_text("Görsel işlemi başlatılamadı; biraz sonra tekrar dene.")
             pop_scoped_state(self.user_states, user_id=update.effective_user.id, chat_id=update.effective_chat.id)
             return
+        caption = str(getattr(update.message, "caption", None) or "").casefold()
+        if any(word in caption for word in ("incele", "analiz", "yorumla", "nedir", "ne var", "çöz", "coz")):
+            status = await update.message.reply_text("🔎 Görseli inceliyorum…")
+            try:
+                await self.enqueue_photo_action(chat_id=update.effective_chat.id,
+                    user_id=update.effective_user.id, status_message_id=status.message_id,
+                    state={"source_file_id": photo.file_id,
+                           "source_key": getattr(photo, "file_unique_id", None) or photo.file_id,
+                           "file_size": getattr(photo, "file_size", None),
+                           "caption": update.message.caption or "",
+                           "reply_to_message_id": update.message.message_id,
+                           "user_name": update.effective_user.full_name,
+                           "username": update.effective_user.username}, action="vision")
+            except Exception as exc:
+                logger.warning("Photo analysis enqueue failed: %s", summarize_exception(exc, label="photo_analysis_enqueue"))
+                await status.edit_text("Görsel incelemesi başlatılamadı; tekrar dene.")
+            return
         status = await update.message.reply_text(
             "🖼️ <b>Görseli nasıl işleyelim?</b>\n\n"
             "Arel kendi kafasına göre sticker yapmaya başlamıyor; seçimi sen yapıyorsun.",
@@ -286,6 +303,34 @@ class MediaHandler:
             username=state.get("username"),
             sticker_kind="static" if action == "sticker" else None,
         )
+
+    async def handle_replied_photo(self, update, context):
+        message = update.effective_message
+        original = getattr(message, "reply_to_message", None)
+        photos = getattr(original, "photo", None)
+        if not photos:
+            return False
+        if not self.attachment_service:
+            await message.reply_text("Görsel inceleme şu an kullanılamıyor.")
+            return True
+        photo = photos[-1]
+        status = await message.reply_text("🔎 Görseli inceliyorum…")
+        caption = str(getattr(original, "caption", None) or "")[:1800]
+        question = str(getattr(message, "text", None) or "")[:1800]
+        prompt = f"Görselin açıklaması: {caption}\nKullanıcının sorusu: {question}"
+        try:
+            await self.enqueue_photo_action(chat_id=update.effective_chat.id,
+                user_id=update.effective_user.id, status_message_id=status.message_id,
+                state={"source_file_id": photo.file_id,
+                       "source_key": getattr(photo, "file_unique_id", None) or photo.file_id,
+                       "file_size": getattr(photo, "file_size", None), "caption": prompt,
+                       "reply_to_message_id": message.message_id,
+                       "user_name": update.effective_user.full_name,
+                       "username": update.effective_user.username}, action="vision")
+        except Exception as exc:
+            logger.warning("Photo reply enqueue failed: %s", summarize_exception(exc, label="photo_reply_enqueue"))
+            await status.edit_text("Görsel incelemesi başlatılamadı; tekrar dene.")
+        return True
 
     async def handle_document(self, update: Update, context: ContextTypes.DEFAULT_TYPE, *, skip_moderation: bool = False):
         if not update.message or not update.message.document:
@@ -462,17 +507,17 @@ class MediaHandler:
         if not message:
             return False
 
-        if not context.bot_info:
-            context.bot_info = await context.bot.get_me()
-
-        bot_username = context.bot_info.username
+        bot_info = getattr(context, "bot_info", None) or await context.bot.get_me()
+        bot_username = getattr(bot_info, "username", None) or ""
         text = (message.text or message.caption or "").lower()
-        triggers = ["arel", f"@{bot_username}".lower()]
+        triggers = ["arel"]
+        if bot_username:
+            triggers.append(f"@{bot_username}".lower())
 
         if any(trigger in text for trigger in triggers):
             return True
 
-        if message.reply_to_message and message.reply_to_message.from_user.id == context.bot_info.id:
+        if message.reply_to_message and getattr(getattr(message.reply_to_message, "from_user", None), "id", None) == bot_info.id:
             if message.reply_to_message.video or message.reply_to_message.animation:
                 return any(trigger in text for trigger in triggers)
             return True

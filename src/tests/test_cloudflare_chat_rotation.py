@@ -169,7 +169,8 @@ def test_nvidia_chat_model_override_does_not_replace_media_models(monkeypatch):
     for key in ("NVIDIA_VISION_MODEL","AI_VISION_MODEL","AI_TRANSCRIPTION_MODEL","AI_EMBEDDING_MODEL"):monkeypatch.setattr(Config,key,None)
     config=ChatEngine._service_configs()[ServiceType.NVIDIA]
     assert config["model"]=="new-chat-fixture"
-    assert {config[k] for k in ("vision_model","transcription_model","embedding_model")}=={"old-media-fixture"}
+    assert config["vision_model"]=="meta/llama-3.2-11b-vision-instruct"
+    assert {config[k] for k in ("transcription_model","embedding_model")}=={"old-media-fixture"}
 
 
 @pytest.mark.asyncio

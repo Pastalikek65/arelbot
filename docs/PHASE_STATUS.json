@@ -21,7 +21,10 @@
     "current_step": "visual_narrator_game_live_acceptance",
     "current_step_live_accepted": true,
     "current_step_evidence": "deploy/evidence/kimimben-v2-live-20261023.json",
-    "catalog_cards": {"profession": 60, "celebrity": 60},
+    "catalog_cards": {
+      "profession": 60,
+      "celebrity": 60
+    },
     "private_card_delivery": "protected_direct_message_only",
     "server_deployment": "2026.10.23-kimimben-v2-1 healthy",
     "telegram_two_account_acceptance": "passed_bot_human_private_delivery_denial_timeout_volunteer_scoring",
@@ -384,8 +387,16 @@
   "games_wave48_20261023": {
     "status": "deployed_automated_and_partial_live_telegram_verified",
     "catalog_games": 48,
-    "games_added": ["sifre_tahmin", "fark_bulmaca", "ciz_bil"],
-    "existing_games_improved": ["uno", "bilgi_yarismasi", "kimim_ben"],
+    "games_added": [
+      "sifre_tahmin",
+      "fark_bulmaca",
+      "ciz_bil"
+    ],
+    "existing_games_improved": [
+      "uno",
+      "bilgi_yarismasi",
+      "kimim_ben"
+    ],
     "human_multiplayer_acceptance": "NOT_RUN - second player unavailable",
     "telegram_live": "Şifre Tahmin lobi, tur ve feedback; Fark Bulmaca lobi, fark ve puan; Çiz Bil lobi, DM hazır ve tek oyuncu engeli doğrulandı",
     "github_publication": "main 54f66fa1a1a9471ef59b45908b151de53c261423; CI offline and Docker gates passed: https://github.com/Pastalikek65/arelbot/actions/runs/39977404949",
@@ -409,5 +420,40 @@
     "telegram_live": "Test group: lobby showed Join/Start/Rules; active two-player panel showed only View Cards/UNO; owner /uno bitir closed lobby and active match. New drawn-card explanation not tested live.",
     "server_deployment": "2026.10.23-uno-minimal-1; bot and worker healthy; runtime source f39ce2546fd0077aa2594ed79b8850d583ec1307",
     "github_publication": "main 540d86aeb36c2fb08cb477acf77a188165a6e711; CI offline and Docker gates passed: https://github.com/Pastalikek65/arelbot/actions/runs/39998710804"
+  },
+  "cooking_memory_river_20261026": {
+    "status": "deployed_server_and_private_telegram_verified",
+    "evidence": "docs/evidence/cooking-memory-river-deployment-20261026.json",
+    "full_tests": {
+      "passed": 3526,
+      "skipped": 19,
+      "scope": "before final renderer-only change"
+    },
+    "focused_after_renderer": 12,
+    "memory_chat": -1002350075562,
+    "live_memory_conversation_in_real_group": "NOT_RUN",
+    "real_mongo_memory_restart": "PASS",
+    "river_primary": true,
+    "existing_provider_tails_preserved": true,
+    "miniapp_unchanged": true,
+    "github_updated": false
+  },
+  "river_roast_20261026": {
+    "status": "deployed_api_verified",
+    "release": "2026.10.26-river-roast-1",
+    "river_primary": true,
+    "sequential_error_only_fallback": true,
+    "reasoning_effort": "none",
+    "rewrite_provider_calls": [
+      "river"
+    ],
+    "tests_passed": 3534,
+    "tests_skipped": 19,
+    "normal_style_preserved": true,
+    "cli_bridge_preserved": true,
+    "miniapp_unchanged": true,
+    "telegram_live": "NOT_RUN",
+    "github_updated": false,
+    "evidence": "docs/RIVER_ROAST_2026-10-26.md"
   }
 }

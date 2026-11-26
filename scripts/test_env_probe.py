@@ -39,6 +39,7 @@ DEFAULT_CONTRACT = PROJECT_ROOT / ".env.test.example"
 # configuration; ``src/tests/test_compose_env_isolation.py`` fails when a new
 # credential variable appears in ``config.py``.
 CREDENTIAL_VARIABLES = (
+    "RIVER_API_KEY",
     "HRMN_API_KEY",
     "API_HASH",
     "API_ID",

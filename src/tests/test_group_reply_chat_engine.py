@@ -76,7 +76,7 @@ async def test_group_roast_plan_uses_scoped_fallback_order():
     await engine.get_group_reply_plan(GroupTurnContext(current, (current,), 'mention'),
                                       persona_mode='roast')
     assert engine._request_with_failover.await_args.kwargs['provider_names'] == [
-        'openai', 'hrmn', 'evren', 'cloudflare', 'nvidia']
+        'hrmn', 'evren', 'cloudflare', 'nvidia', 'openai']
 
 
 @pytest.mark.asyncio

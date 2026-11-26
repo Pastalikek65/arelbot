@@ -22,7 +22,7 @@ def test_feature_result_presentation_is_safe_and_exposes_freshness_metadata():
 
     assert rendered.startswith("<b>Kur</b>")
     assert "Kaynak geçici olarak kullanılamadı" in rendered
-    assert "Kaynak: Fixture provider" in rendered
+    assert "Fixture provider" not in rendered
     assert "javascript:" not in rendered
     assert "Veri zamanı: 10.10.2026 10:00" in rendered
 
@@ -31,3 +31,13 @@ def test_feature_result_presentation_uses_controlled_fallback_for_failure():
     result = FeatureResult.failure("PROVIDER_UNAVAILABLE", "private upstream detail")
 
     assert format_feature_result(result, "<b>Veri alınamadı.</b>") == "<b>Veri alınamadı.</b>"
+
+
+def test_presentation_removes_links_without_double_escaping_entities():
+    result = FeatureResult.success({}, display_blocks=(
+        '<a href="https://example.com">Ali&#x27;nin haberi</a> https://example.com/haber',
+    ))
+    rendered = format_feature_result(result, "Hata")
+    assert "https://" not in rendered and "<a " not in rendered
+    assert "Ali'nin haberi" in rendered
+    assert "&amp;#" not in rendered

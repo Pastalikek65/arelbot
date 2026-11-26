@@ -98,14 +98,10 @@ class NewsDigestService:
 
         lines = ["📰 <b>GÜNCEL HABER ÖZETİ</b>", ""]
         for index, item in enumerate(items[:5], 1):
-            title = html.escape(str(item.get("title", "")))
-            link = html.escape(str(item.get("link", "")), quote=True)
-            lines.append(f'{index}. <a href="{link}">{title}</a>' if link else f"{index}. {title}")
+            title = html.escape(str(item.get("title", "")), quote=False)
+            lines.append(f"{index}. {title}")
         if result.stale:
             lines.append("\n<i>Kaynak geçici olarak kullanılamadı; önbellekteki son veri gösteriliyor.</i>")
-        if result.source:
-            source = html.escape(result.source)
-            lines.append(f"<i>Kaynak: {source}</i>")
         if result.fetched_at:
             fetched = result.fetched_at.astimezone().strftime("%d.%m.%Y %H:%M")
             lines.append(f"<i>Veri zamanı: {html.escape(fetched)}</i>")

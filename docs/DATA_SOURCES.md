@@ -460,3 +460,16 @@ Image model availability was tested per exact model without cross-provider fallb
 ## GreyWolfDev/Werewolf
 
 Operatörün isteğiyle `bac172a29f8b394ebbb4822c6f244d769fac21ac` commit’i GPL-3.0-only lisansıyla kaynak/kural uyarlaması olarak entegre edilir. Özgün Roles.cs, GameBalancing.cs, Werewolf.cs, IPlayer.cs, GameMode.cs ve İngilizce/TürkçeSFW XML dosyaları lisansla birlikte `src/vendor/greywolf` altında byte hashleriyle korunur. Runtime Windows/SQL Server/registry bağımlılıklarını veya ayrı Telegram polling sürecini çalıştırmaz. Normal/Kaos dengelemesi ve rol etkileşimleri saf Python durum motorundadır; eski Arel maçları eski motorlarında kalır. Kaynak bağımlılıkları ve doğrulama kapsamı `WEREWOLF_INTEGRATION_PLAN.md` içinde izlenir.
+
+
+## Tarifler — 26 Ekim 2026
+
+Lezzet (`www.lezzet.com.tr`) JSON-LD Recipe / HowToSection alanları ve Arda'nın Mutfağı (`www.ardaninmutfagi.com`) herkese açık `.mlz` / `.entry-content` tarif alanları kullanılır. Her iki robots dosyası kontrol edilir; yasaklı yollar, farklı hosta yönlenme, özel IP ve 900 KB üzeri yanıtlar reddedilir. Kaynakların hakları kendilerinde kalır; bu işletmeci onayı bir telif hakkı devri veya kaynak sitesinin verdiği lisans iddiası değildir. Kullanım kapsamı yalnız yemek adı, ölçü, süre ve uygulanabilir pişirme bilgisidir; fotoğraf, yorum, giriş yazısı, reklam veya hesap verisi alınmaz. Düşük hacimli iki bağlantı sınırı ve önbellek vardır. Kaynak adı düz metinle verilir; kaynak URL'leri yalnız iç cache kaydındadır, grup metni/düğmelerine eklenmez.
+
+## River AI — 26 Ekim 2026
+
+Operatörün açık isteği ve verdiği özel anahtarla `https://api.river.ai/v1/chat/completions` üzerinde `deepseek-ai/DeepSeek-V4.1-Flash-1017` sabit birincil metin modeli olarak eklenir. Resmî belgeler: https://docs.river.ai/guides/inference/ ve https://docs.river.ai/guides/inference-models/ . Diğer sağlayıcılar kendi mevcut göreli sıralarını korur. 401/429/500/timeout ve boş yanıt durumlarında sonraki sağlayıcı denenir. Anahtar, loglarda `rv_` biçimiyle de maskelenir; repo, rapor veya callback içine yazılmaz. Sağlayıcı ve model koşulları birbirinden bağımsızdır.
+
+### River reasoning ve Roast yolu düzeltmesi
+
+26 Ekim 2026: Resmî API controls belgesi (https://docs.river.ai/guides/inference-controls/) `DeepSeek-V4.1-Flash-1017` için `reasoning_effort=none` değerini düşünme kapalı olarak tanımlar. River adaptörü bu değeri açıkça gönderir. Normal, grup planlayıcı ve Roast metni mevcut sıra tablosunda River önceliğini korur; eski HRMN/Evren paralel Roast yolu sıralı hale getirildi. Üslup düzeltmesinde de zorunlu Evren çağrısı kaldırıldı. Anahtar ve diğer sağlayıcı ayarları değiştirilmedi.

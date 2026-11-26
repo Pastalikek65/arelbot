@@ -79,6 +79,7 @@ class OpenAICompatibleProvider:
     ) -> None:
         self.service = service
         self.name = service.value
+        self.prefer_primary_fast_budget = service is ServiceType.RIVER
         self.base_url = self._validate_base_url(base_url, service=service)
         self.model = model
         self.key_manager = key_manager
@@ -160,6 +161,9 @@ class OpenAICompatibleProvider:
                 payload["tool_choice"] = "auto"
             if request.response_format is not None and self.service is not ServiceType.D2API:
                 payload["response_format"] = dict(request.response_format)
+            if self.service is ServiceType.RIVER:
+                # River documents none as the minimum (reasoning off) for the pinned DeepSeek model.
+                payload["reasoning_effort"] = "none"
             # Clean APIs exposes DeepSeek V4 through the OpenAI wire format.
             # Make the thinking policy explicit so short chats do not inherit
             # an expensive upstream default. Generic providers keep the
@@ -356,7 +360,7 @@ class OpenAICompatibleProvider:
             # Mimo/DeepSeek-compatible vision endpoints may spend the entire
             # small response budget on hidden reasoning unless this is made
             # explicit. Vision analysis is a fast user-facing path here.
-            if self.service in {ServiceType.EVREN, ServiceType.CLEANAPIS, ServiceType.IAMHC}:
+            if self.service in {ServiceType.RIVER, ServiceType.EVREN, ServiceType.CLEANAPIS, ServiceType.IAMHC}:
                 payload["reasoning_effort"] = "none"
             response = await self.http_client.post(
                 f"{self.base_url}/chat/completions",

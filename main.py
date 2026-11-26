@@ -271,6 +271,11 @@ async def post_shutdown(application):
 async def register_bot_commands(application):
     # Set Bot Commands for the inline menu (Exhaustive List)
     commands = [
+        ('tarif','Yemek adına göre tarif bul'),
+        ('rastgeletarif','Rastgele yemek tarifi'),
+        ('gununtarifi','Günün yemek tarifi'),
+        ('gununmenusu','Bugünün dört yemeklik menüsü'),
+        ('gruphafiza','Kalıcı grup hafızası'),
         ("indir", "Sosyal medya bağlantısından medya indirir"),
         ("dl", "Sosyal medya medyası indirir"),
         ("download", "Sosyal medya medyası indirir"),
@@ -624,6 +629,8 @@ def register_handlers(application, orchestrator):
     add_handler(CommandHandler(["takip", "bildirim"], orchestrator.handle_subscription_command))
     add_handler(CommandHandler(["takipler", "bildirimler"], orchestrator.handle_subscription_command))
     add_handler(CommandHandler("not", orchestrator.handle_note_command))
+    add_handler(CommandHandler(['tarif','rastgeletarif','gununtarifi','gununmenusu'],orchestrator.handle_recipe_command))
+    add_handler(CommandHandler('gruphafiza',orchestrator.handle_group_memory_command))
     add_handler(CommandHandler("notlar", orchestrator.handle_notes_command))
     add_handler(CommandHandler("gorev", orchestrator.handle_task_command))
     add_handler(CommandHandler("gorevler", orchestrator.handle_tasks_command))

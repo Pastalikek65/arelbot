@@ -366,7 +366,7 @@ class ProviderRuntime:
         entry = self._cache.get(key)
         if entry and entry.expires_at > now:
             return self._cached_response(entry.response, cache="hit")
-        if entry and entry.stale_until > now:
+        if entry and entry.stale_until > now and not getattr(self.provider, "refresh_before_stale", False):
             self._schedule_stale_refresh(request, key, entry)
             return self._cached_response(entry.response, cache="stale_revalidate", stale=True)
 
@@ -382,8 +382,9 @@ class ProviderRuntime:
             else:
                 self._cache[key] = _CacheEntry(shared, now, now + self.cache_ttl_seconds + self.stale_ttl_seconds - age)
                 entry = self._cache[key]
-                self._schedule_stale_refresh(request, key, entry)
-                return self._cached_response(shared, cache="shared_stale_revalidate", stale=True)
+                if not getattr(self.provider, "refresh_before_stale", False):
+                    self._schedule_stale_refresh(request, key, entry)
+                    return self._cached_response(shared, cache="shared_stale_revalidate", stale=True)
 
         # Coalesce concurrent requests for the same provider/arguments. The
         # second caller re-checks both caches after waiting for the first one.
@@ -403,8 +404,9 @@ class ProviderRuntime:
                     if age <= self.cache_ttl_seconds + self.stale_ttl_seconds:
                         self._cache[key] = _CacheEntry(shared, now, now + self.cache_ttl_seconds + self.stale_ttl_seconds - age)
                         entry = self._cache[key]
-                        self._schedule_stale_refresh(request, key, entry)
-                        return self._cached_response(shared, cache="shared_stale_revalidate", stale=True)
+                        if not getattr(self.provider, "refresh_before_stale", False):
+                            self._schedule_stale_refresh(request, key, entry)
+                            return self._cached_response(shared, cache="shared_stale_revalidate", stale=True)
                     else:
                         self._cache.pop(key, None)
                         entry = None

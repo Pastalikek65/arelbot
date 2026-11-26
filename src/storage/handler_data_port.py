@@ -30,6 +30,10 @@ class HandlerDataPort:
 
         return self._repository is not None and callable(getattr(self._repository, operation, None))
 
+    async def group_memory_enabled(self, chat_id):return await self._invoke('group_memory_enabled',chat_id)
+    async def set_group_memory_enabled(self, chat_id, enabled):return await self._invoke('set_group_memory_enabled',chat_id,enabled)
+    async def clear_group_memory(self, chat_id, user_id=None):return await self._invoke('clear_group_memory',chat_id,user_id)
+
     @classmethod
     def from_engine(cls, engine: Any) -> "HandlerDataPort | Any":
         """Resolve the explicit port, retaining a controlled test fallback."""

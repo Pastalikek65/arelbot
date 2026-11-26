@@ -15,6 +15,10 @@ class VisionService:
 
     async def analyze_image(self, image_path: str, prompt: str, chat_id: int, user_id: int, user_name: str, username: str | None = None) -> str:
         prompt = (prompt or "Bu görseli Türkçe, kısa ve faydalı şekilde analiz et.").strip()
+        prompt += ("\n\nGörselde soru varsa önce soruyu doğru oku, ardından çözümünü "
+                   "anlaşılır adımlarla açıkla ve sonucu belirt. Okunmayan bilgileri uydurma. "
+                   "Türkçe düz metin kullan; LaTeX, ters eğik çizgi ve yıldızlı biçimlendirme kullanma. "
+                   "Matematik işlemlerini 2/3, x² ve × gibi okunaklı yaz.")
         # The typed vision contract carries one prompt rather than the full
         # ChatEngine message envelope. Preserve the same personality and
         # sensitive-topic guardrails on this provider path.
@@ -38,19 +42,8 @@ class VisionService:
                 if typed_response and getattr(typed_response, "content", "").strip():
                     return typed_response.content.strip()
         except Exception:
-            logger.info("Typed vision provider unavailable; using chat fallback", exc_info=True)
-        response = await self.chat_engine.get_response(
-            session_id=chat_id,
-            message_text=prompt,
-            image_path=image_path,
-            user_display_name=user_name,
-            user_id=user_id,
-            username=username,
-            context="Kullanıcı bir görsel gönderdi. Görsel analiz isteğini mümküünse görsel içeriğe göre yanıtla.",
-            persist_conversation=False,
-            purpose="vision_fallback",
-        )
-        return response or "🤔 Bu görsel için net bir analiz üretemedim. Daha açıklayıcı bir notla tekrar gönderebilirsin."
+            logger.info("Vision providers unavailable", exc_info=True)
+        return "Görseli şu an inceleyemiyorum. Biraz sonra tekrar dene."
 
     def image_to_data_url(self, image_path: str) -> str:
         mime = mimetypes.guess_type(image_path)[0] or "image/jpeg"

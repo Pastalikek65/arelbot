@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
 import html
+import math
+import re
 from typing import Any
 
 import httpx
@@ -16,6 +18,7 @@ from src.security.tls import httpx_verify_kwargs
 
 class EarthquakeProvider:
     name = "get_recent_earthquakes"
+    refresh_before_stale = True
     capabilities = {"earthquakes", "seismic_activity"}
     # AFAD's public hostname redirects to the service gateway.  The gateway
     # is the documented JSON endpoint and avoids an extra redirect hop in the
@@ -23,6 +26,20 @@ class EarthquakeProvider:
     api_url = "https://servisnet.afad.gov.tr/apigateway/deprem/apiv2/event/filter"
     html_url = "https://deprem.afad.gov.tr/last-earthquakes.html"
     source_url = api_url
+
+    @staticmethod
+    def _qualified_rows(rows):
+        result = []
+        for item in rows:
+            if not isinstance(item, dict):
+                continue
+            try:
+                magnitude = float(str(item.get("magnitude", "")).replace(",", "."))
+            except (ValueError, TypeError):
+                continue
+            if math.isfinite(magnitude) and magnitude >= 2.5:
+                result.append(item)
+        return result[:10]
 
     def __init__(self, client: httpx.AsyncClient | None = None) -> None:
         self._client = client
@@ -100,7 +117,7 @@ class EarthquakeProvider:
                     "raw": item,
                 }
             )
-            if len(rows) >= 10:
+            if len(rows) >= 100:
                 break
         return rows
 
@@ -134,17 +151,20 @@ class EarthquakeProvider:
                     "raw": cells,
                 }
             )
-            if len(rows) >= 10:
+            if len(rows) >= 100:
                 break
         return rows
 
     @staticmethod
     def _render(rows: list[dict[str, Any]]) -> str:
-        lines = ["<b>📊 Son Depremler (AFAD)</b>", ""]
+        lines = ["<b>📊 Son Depremler (2,5 ve üzeri)</b>", ""]
+        if not rows:
+            lines.append("Seçilen dönemde 2,5 ve üzeri deprem bulunamadı.")
         for item in rows:
+            date = re.sub(r"(?<=\d):\s+(?=\d)", ":", str(item['date'])).replace("T", " ", 1)
             lines.append(
                 f"📍 {html.escape(str(item['location']))} | <b>{html.escape(str(item['magnitude']))}</b>\n"
-                f"🕒 {html.escape(str(item['date']))} · Derinlik: {html.escape(str(item['depth_km']))} km"
+                f"🕒 <code>{html.escape(date)}</code> · Derinlik: {html.escape(str(item['depth_km']))} km"
             )
         return "\n\n".join(lines)
 
@@ -163,9 +183,11 @@ class EarthquakeProvider:
             "limit": min(max(int(request.params.get("limit", 10) or 10), 1), 20),
             "orderby": "timedesc",
             "format": "json",
+            "minmag": 2.5,
         }
         rows: list[dict[str, Any]] = []
         source_url = self.api_url
+        json_ok = False
         try:
             payload = await transport.get_json(
                 self.api_url,
@@ -174,8 +196,9 @@ class EarthquakeProvider:
                 error_code="earthquake_json_invalid",
             )
             rows = self._normalize_json_rows(payload)
-            if not rows:
+            if not rows and payload not in ([], {"events": []}, {"data": []}):
                 raise RuntimeError("earthquake_schema_error")
+            json_ok = True
         except ProviderTransportError as exc:
             if exc.code not in {
                 "provider_content_type_invalid",
@@ -187,7 +210,7 @@ class EarthquakeProvider:
         except RuntimeError:
             pass
 
-        if not rows:
+        if not json_ok:
             body = await transport.get_text(
                 self.html_url,
                 timeout=min(max(request.timeout_seconds, 0.5), 8.0),
@@ -195,8 +218,9 @@ class EarthquakeProvider:
             )
             rows = self._normalize_html_rows(body)
             source_url = self.html_url
-        if not rows:
+        if not rows and source_url == self.html_url:
             raise RuntimeError("earthquake_schema_error")
+        rows = self._qualified_rows(rows)
         return ProviderResponse(
             data={"earthquakes": rows, "content": self._render(rows)},
             source="AFAD",
@@ -209,6 +233,9 @@ class EarthquakeProvider:
         )
 
     async def normalize(self, raw: Any) -> Any:
+        if isinstance(raw, dict) and isinstance(raw.get("earthquakes"), list):
+            rows = self._qualified_rows(raw["earthquakes"])
+            return {**raw, "earthquakes": rows, "content": self._render(rows)}
         return raw
 
     async def health_check(self) -> ProviderHealth:

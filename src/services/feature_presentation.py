@@ -9,6 +9,7 @@ source link in one Telegram surface.
 from __future__ import annotations
 
 from html import escape
+import re
 from typing import Any
 from urllib.parse import urlsplit
 
@@ -39,6 +40,8 @@ def format_feature_result(result: Any, fallback: str) -> str:
 
     blocks = getattr(result, "display_blocks", ()) or ()
     content = "\n\n".join(sanitize_html(str(block)) for block in blocks if str(block).strip()) if blocks else "Gösterilecek veri bulunamadı."
+    content = re.sub(r'</?a(?:\s+[^>]*)?>', '', content, flags=re.IGNORECASE)
+    content = re.sub(r'https?://[^\s<>]+', '', content, flags=re.IGNORECASE)
     annotations: list[str] = []
     metadata = getattr(result, "metadata", {}) or {}
     if getattr(result, "stale", False):
@@ -49,17 +52,6 @@ def format_feature_result(result: Any, fallback: str) -> str:
         annotations.append(
             "<i>Bu bilgi beklenenden eski olabilir; güncelliğini kontrol et.</i>"
         )
-
-    source = str(getattr(result, "source", "") or "").strip()
-    if source:
-        safe_source = escape(source)
-        source_url = _safe_source_url(getattr(result, "source_url", None))
-        source_text = (
-            f'<a href="{escape(source_url, quote=True)}">{safe_source}</a>'
-            if source_url
-            else safe_source
-        )
-        annotations.append(f"<i>Kaynak: {source_text}</i>")
 
     fetched_at = getattr(result, "fetched_at", None)
     if fetched_at is not None:

@@ -99,6 +99,8 @@ class Orchestrator:
         self.key_manager = KeyManager(encryptor=encryptor)
         self.mcp_manager = McpManager(Config.MCP_SERVERS)
         self.chat_engine = ChatEngine(self.key_manager, self.mcp_manager)
+        from src.handlers.recipe_handler import RecipeHandler
+        self.recipe_handler=RecipeHandler(self.chat_engine.feature_executor)
         self.card_renderer = ArelCardRenderer()
         self.data_port = HandlerDataPort(self.chat_engine.db)
         self.media_service = MediaDownloadService()
@@ -387,6 +389,7 @@ class Orchestrator:
             authorization=getattr(self, "telegram_authorization", None),
         )
         self.command_handler.media_handler = self.media_handler
+        self.message_handler.media_handler = self.media_handler
         self.callback_handler.message_handler = self.message_handler
         self.callback_handler.media_handler = self.media_handler
         from src.services.tabu_service import TabuService
@@ -1361,6 +1364,36 @@ class Orchestrator:
         )
 
     async def handle_health_command(self, update: Update, context: ContextTypes.DEFAULT_TYPE):
+        """Show the operator a bounded summary without exposing credentials."""
+        if not self.sudo_manager.is_owner(update.effective_user.id):
+            return
+        async def safe_call(factory):
+            try:
+                return await asyncio.wait_for(factory(), timeout=5)
+            except Exception:
+                return None
+        health, *queues = await asyncio.gather(
+            safe_call(self._observability_health),
+            *(safe_call(service.get_metrics) for service in (
+                self.media_service, self.document_service, self.attachment_service,
+                self.image_generation_service,
+            )),
+        )
+        labels = {"healthy": "çalışıyor", "unhealthy": "erişilemiyor", "unavailable": "erişilemiyor",
+                  "degraded": "sorun var"}
+        health = health or {}
+        deps = health.get("dependencies") or {}
+        lines = ["🩺 <b>Arel durum ekranı</b>",
+                 f"Genel: {labels.get(health.get('status'), 'bilinmiyor')}",
+                 f"Veritabanı: {labels.get(deps.get('mongodb'), 'bilinmiyor')}",
+                 f"Redis: {labels.get(deps.get('redis'), 'bilinmiyor')}", "", "<b>Kuyruklar</b>"]
+        for label, result in zip(("Medya", "Belge", "Ses ve görsel", "Görsel üretimi"), queues):
+            depth = result.get("queue_depth") if isinstance(result, dict) else None
+            lines.append(f"{label}: {depth if isinstance(depth, int) and depth >= 0 else 'bilinmiyor'} bekleyen")
+        lines.append("\nAyrıntılar: /metrics · /providers")
+        await update.effective_message.reply_text("\n".join(lines), parse_mode="HTML")
+
+    async def _handle_health_detailed(self, update: Update, context: ContextTypes.DEFAULT_TYPE):
         if not self.sudo_manager.is_owner(update.effective_user.id):
             return
         import shutil
@@ -1626,7 +1659,31 @@ class Orchestrator:
         await update.effective_message.reply_text("Kullanım: /medya_cookie durum | on | off | yükle <platform> | sil <platform>")
 
     async def handle_callback_query(self, update: Update, context: ContextTypes.DEFAULT_TYPE):
+        if str(getattr(update.callback_query,'data','') or '').startswith('cook:'):
+            await self.recipe_handler.callback(update,context)
+            return
         await self.callback_handler.handle_callback_query(update, context)
+
+    async def handle_recipe_command(self,update,context):
+        await self.recipe_handler.command(update,context)
+
+    async def handle_group_memory_command(self,update,context):
+        message=update.effective_message;chat_id=update.effective_chat.id
+        port=self._get_data_port()
+        if chat_id not in Config.GROUP_PERSISTENT_MEMORY_CHAT_IDS:
+            await message.reply_text('Kalıcı grup hafızası bu sohbet için etkinleştirilmemiş.');return
+        action=str((context.args or ['durum'])[0]).casefold()
+        if action in ('ac','aç','on','kapat','off','sil','temizle'):
+            if not await is_admin(update,context,getattr(self,'sudo_manager',None)):
+                await message.reply_text('Bu ayarı yalnız grup yöneticileri değiştirebilir.');return
+            if action in ('sil','temizle'):
+                count=await port.clear_group_memory(chat_id)
+                await message.reply_text(f'Grup hafızası temizlendi: {count} kayıt.');return
+            enabled=action in ('ac','aç','on')
+            await port.set_group_memory_enabled(chat_id,enabled)
+            await message.reply_text('Kalıcı grup hafızası '+('açıldı.' if enabled else 'kapatıldı.'));return
+        enabled=await port.group_memory_enabled(chat_id)
+        await message.reply_text('Kalıcı grup hafızası '+('açık.' if enabled else 'kapalı.')+'\nBotla yapılan konuşmalar bu gruba özel saklanır. Kişiler ayrı tutulur. /clear kendi kayıtlarını, /gruphafiza sil yönetici olarak grup kayıtlarını temizler.')
 
     async def handle_deep_link(self, update: Update, context: ContextTypes.DEFAULT_TYPE, payload: str) -> bool:
         return await self._handle_deep_link(update, context, payload)

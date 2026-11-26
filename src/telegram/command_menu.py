@@ -6,11 +6,11 @@ CORE = ('start', 'menu', 'help', 'oyun', 'iptal', 'profile', 'leaderboard',
 LEGACY_GAMES = ('anlat', 'adamasmaca', 'kelimeoyunu', 'connect4', 'xox', 'gomoku',
                 'satranc', 'akinator', 'yas', 'uno', 'zincir', 'tabu', 'casus',
                 'vampir', 'quiz', 'batak', 'blackjack', 'sisecevir')
-TOOLS = ('hava', 'hava_kalite', 'sehir', 'haber', 'deprem', 'eczane', 'ezan',
+TOOLS = ('tarif','rastgeletarif','gununtarifi','gununmenusu','hava', 'hava_kalite', 'sehir', 'haber', 'deprem', 'eczane', 'ezan',
          'doviz', 'akaryakit', 'bim', 'ara', 'cevir', 'indir', 'sticker',
          'not', 'notlar', 'gorev', 'gorevler', 'hatirlat', 'bildirim')
 EXTRAS = ('rusruleti', 'duello', 'zar', 'yazitura', 'slot')
-ADMIN = ('moderasyon', 'hizlikur', 'grupayari', 'grupistatistik', 'sohbetmodu')
+ADMIN = ('moderasyon', 'hizlikur', 'grupayari', 'grupistatistik', 'sohbetmodu','gruphafiza')
 
 
 def curated_rows(registry, rows, *, administrators=False):
@@ -22,8 +22,11 @@ def curated_rows(registry, rows, *, administrators=False):
     available = dict(rows)
     selected = []
     seen = set()
-    requested = (ADMIN if administrators else ()) + CORE + LEGACY_GAMES + tuple(
-        entry.command for entry in PUZZLES) + EXTRAS + TOOLS
+    # The game guide exposes the complete catalog; keep the Telegram picker
+    # short enough to scan without removing direct command support.
+    requested = (ADMIN if administrators else ()) + CORE + (
+        'uno', 'satranc', 'tabu', 'casus', 'vampir', 'kimimben',
+    ) + TOOLS
     for name in requested:
         resolved = registry.resolve(name)
         canonical = resolved.name if resolved else name

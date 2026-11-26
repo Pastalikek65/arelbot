@@ -146,3 +146,36 @@ def test_document_validation_rejects_unsafe_or_oversized_upload(monkeypatch):
     with pytest.raises(DocumentJobError) as oversized:
         DocumentIngestionService.validate_document("memo.txt", "text/plain", 11)
     assert oversized.value.code == "document_too_large"
+
+
+@pytest.mark.asyncio
+async def test_document_worker_ignores_redis_brpop_timeout_without_logging(caplog):
+    from redis.exceptions import TimeoutError as RedisTimeoutError
+
+    queue = DocumentJobQueue()
+    polls = 0
+    polled_twice = asyncio.Event()
+
+    class IdleTimeoutRedis:
+        async def brpop(self, _key, timeout=1):
+            nonlocal polls
+            polls += 1
+            if polls >= 2:
+                polled_twice.set()
+                await asyncio.sleep(0.05)
+                return None
+            raise RedisTimeoutError("Timeout reading from socket")
+
+        async def aclose(self):
+            return None
+
+    queue.redis = IdleTimeoutRedis()
+    with caplog.at_level("WARNING"):
+        queue.tasks = [asyncio.create_task(queue._worker(0))]
+        try:
+            await asyncio.wait_for(polled_twice.wait(), timeout=2)
+        finally:
+            await queue.close()
+
+    assert polls >= 2
+    assert not caplog.records

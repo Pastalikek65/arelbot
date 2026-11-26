@@ -29,6 +29,14 @@ DEFAULT_FEEDS = (
     "https://www.trthaber.com/sondakika_articles.rss",
     "https://www.trthaber.com/manset_articles.rss",
 )
+CATEGORY_FEEDS = {
+    "teknoloji": "https://www.trthaber.com/bilim_teknoloji_articles.rss",
+    "saglik": "https://www.trthaber.com/saglik_articles.rss",
+    "kultur": "https://www.trthaber.com/kultur_sanat_articles.rss",
+    "ekonomi": "https://www.trthaber.com/ekonomi_articles.rss",
+    "spor": "https://www.trthaber.com/spor_articles.rss",
+    "dunya": "https://www.trthaber.com/dunya_articles.rss",
+}
 
 def _local_name(tag: str) -> str:
     return tag.rsplit("}", 1)[-1].casefold()
@@ -158,8 +166,10 @@ class RssNewsProvider:
             allowed_hosts={urlsplit(feed).hostname or "" for feed in self.feeds},
         )
         # Reserve a share of the outer runtime deadline for every backup.
-        feed_timeout = min(max(float(request.timeout_seconds), 0.1), 8.0) * 0.8 / max(1, len(self.feeds))
-        for feed in self.feeds:
+        category_feed = CATEGORY_FEEDS.get(category) if self.feeds == DEFAULT_FEEDS else None
+        feeds = ((category_feed,) + self.feeds) if category_feed else self.feeds
+        feed_timeout = min(max(float(request.timeout_seconds), 0.1), 8.0) * 0.8 / max(1, len(feeds))
+        for feed in feeds:
             try:
                 body = await asyncio.wait_for(transport.get_bytes(
                     feed,
@@ -207,6 +217,8 @@ class RssNewsProvider:
                         normalized for part in urlsplit(link).path.split("/")
                         if (normalized := normalize_news_category(part))
                     ))
+                if feed == category_feed and category not in categories:
+                    categories.append(category)
                 if category not in {None, "guncel"} and category not in categories:
                     continue
                 key = title.casefold()
@@ -237,9 +249,8 @@ class RssNewsProvider:
         heading = "📰 Güncel Haber Özeti" if not category else f"📰 Haberler · {category.title()}"
         lines = [f"<b>{heading}</b>", ""]
         for index, item in enumerate(items, 1):
-            title = html.escape(item["title"])
-            link = html.escape(item.get("link", ""), quote=True)
-            lines.append(f'{index}. <a href="{link}">{title}</a>' if link else f"{index}. {title}")
+            title = html.escape(item["title"], quote=False)
+            lines.append(f"{index}. {title}")
         return ProviderResponse(
             data={"items": items, "category": category, "content": "\n".join(lines)},
             source=self.source_name,
@@ -291,11 +302,10 @@ class BreakingNewsRssProvider(RssNewsProvider):
         heading = "📰 Son Dakika Haberleri" if not category else f"📰 Son Dakika Haberleri · {category.title()}"
         lines = [f"<b>{heading}</b>", ""]
         for index, item in enumerate(normalized_items[:10], 1):
-            title = html.escape(str(item.get("title") or "").strip())
-            link = html.escape(str(item.get("link") or "").strip(), quote=True)
+            title = html.escape(str(item.get("title") or "").strip(), quote=False)
             if not title:
                 continue
-            lines.append(f'{index}. <a href="{link}">{title}</a>' if link else f"{index}. {title}")
+            lines.append(f"{index}. {title}")
         return ProviderResponse(
             data={
                 "titles": titles,

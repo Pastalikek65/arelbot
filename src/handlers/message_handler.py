@@ -67,6 +67,14 @@ logger = logging.getLogger(__name__)
 
 
 class MessageHandler:
+    @staticmethod
+    def _with_reply_context(message, text):
+        replied = getattr(message, "reply_to_message", None)
+        previous = (getattr(replied, "text", None) or getattr(replied, "caption", None) or "").strip()
+        if not previous:
+            return text
+        return f"Yanıt verilen mesaj (alıntı):\n{previous[:3000]}\n\nKullanıcının yeni mesajı:\n{text}"
+
     def __init__(
         self,
         chat_engine,
@@ -683,6 +691,10 @@ class MessageHandler:
         if not await self._should_respond(update, context):
             return
 
+        media_handler = getattr(self, "media_handler", None)
+        if media_handler and await media_handler.handle_replied_photo(update, context):
+            return
+
         asyncio.create_task(self._log_event(context, message=message.text, user_info=f"{full_name}", chat_type=chat_type))
 
         user_id_str = update.effective_user.id
@@ -736,7 +748,7 @@ class MessageHandler:
                     logger.error("Manual search failed: %s", summarize_exception(e, label="manual_search"))
                     return
 
-        await self.process_chat_request(update, chat_id, message.text, context, turn_id=turn_id)
+        await self.process_chat_request(update, chat_id, self._with_reply_context(message, message.text), context, turn_id=turn_id)
 
     async def orchestrator_media_link(self, update, context, url):
         if not await is_chat_feature_enabled(
@@ -1174,15 +1186,17 @@ class MessageHandler:
         if not self.bot_info:
             self.bot_info = await context.bot.get_me()
 
-        bot_username = self.bot_info.username
+        bot_username = self.bot_info.username or ""
 
         text = (message.text or message.caption or "").lower()
-        triggers = ["arel", f"@{bot_username}".lower()]
+        triggers = ["arel"]
+        if bot_username:
+            triggers.append(f"@{bot_username}".lower())
 
         if any(trigger in text for trigger in triggers):
             return True
 
-        if message.reply_to_message and message.reply_to_message.from_user.id == self.bot_info.id:
+        if message.reply_to_message and getattr(getattr(message.reply_to_message, "from_user", None), "id", None) == self.bot_info.id:
             if message.reply_to_message.video or message.reply_to_message.animation:
                 return any(trigger in text for trigger in triggers)
             return True
@@ -1554,7 +1568,7 @@ class MessageHandler:
                 if attempt == 1:
                     await self._log_event(context, message=text, user_info=user_info, chat_type=chat_type)
 
-                if chat_type in {"group", "supergroup"}:
+                if chat_type in {"group", "supergroup"} and not getattr(update.effective_message, "reply_to_message", None):
                     targeted = await self._process_group_targeted_replies(
                         update,
                         chat_id,

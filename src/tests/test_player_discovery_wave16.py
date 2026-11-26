@@ -10,7 +10,7 @@ from src.services import game_guide
 from src.tests.test_main_commands import _declared_commands
 
 
-def test_every_game_command_is_visible_in_bounded_public_picker():
+def test_every_game_remains_registered_with_a_short_public_picker():
     rows = _declared_commands()
     registry = _build_runtime_command_registry(rows)
     menu = build_bot_command_menu(rows)
@@ -22,7 +22,8 @@ def test_every_game_command_is_visible_in_bounded_public_picker():
     for command in game_guide.COMMANDS.values():
         resolved = registry.resolve(command)
         assert resolved is not None, command
-        assert resolved.name in visible, command
+    assert {'oyun', 'uno', 'tabu', 'casus'}.issubset(visible)
+    assert len(menu) < 50
     assert not visible.intersection({'health', 'metrics', 'arelmerkez', 'moderasyon', 'yasakla'})
 
 

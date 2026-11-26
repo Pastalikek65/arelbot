@@ -665,6 +665,38 @@
       "terms_review": "review_required",
       "production_signoff": "required",
       "arel_use": "User explicitly requested direct source integration. Original core and inline renderer ported, headers/license retained; full running source available in private bot source offer. PNGs copied byte-for-byte with hashes."
+    },
+    {
+      "name": "Lezzet public recipe data",
+      "host": "www.lezzet.com.tr",
+      "kind": "structured-recipe-facts",
+      "license": "Copyright remains with source; factual ingredients and cooking procedure extraction only; no editorial introductions or photographs",
+      "url": "https://www.lezzet.com.tr/yemek-tarifleri",
+      "source_governance": "approved",
+      "robots_policy": "allowed",
+      "terms_review": "approved",
+      "production_signoff": "approved",
+      "arel_use": "Operator requested public recipe scraping on 2026-10-26. Bounded facts-only extraction, plain source credit; URLs retained internally, never delivered to groups."
+    },
+    {
+      "name": "Arda'nın Mutfağı public recipe data",
+      "host": "www.ardaninmutfagi.com",
+      "kind": "recipe-facts",
+      "license": "Copyright remains with source; factual ingredients and cooking procedure extraction only; no photos, comments, or editorial introductions",
+      "url": "https://www.ardaninmutfagi.com/",
+      "source_governance": "approved",
+      "robots_policy": "allowed",
+      "terms_review": "approved",
+      "production_signoff": "approved",
+      "arel_use": "Explicit operator request, robots allowed public recipe paths; no wp-admin access."
+    },
+    {
+      "name": "River AI inference",
+      "host": "api.river.ai",
+      "kind": "operator-authorized-api",
+      "license": "River hosted service terms; model and service rights remain independent",
+      "url": "https://docs.river.ai/guides/inference/",
+      "arel_use": "Operator-supplied API credential, fixed primary DeepSeek 1017 text route; existing provider tail preserved."
     }
   ],
   "packages": [

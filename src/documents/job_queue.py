@@ -11,6 +11,13 @@ from typing import Any, Awaitable, Callable, Optional
 
 from src.jobs.retry_policy import RetryPolicy
 
+try:
+    from redis.exceptions import TimeoutError as _RedisTimeoutError
+
+    _TIMEOUT_ERRORS: tuple[type[BaseException], ...] = (asyncio.TimeoutError, TimeoutError, _RedisTimeoutError)
+except ImportError:
+    _TIMEOUT_ERRORS = (asyncio.TimeoutError, TimeoutError)
+
 logger = logging.getLogger(__name__)
 
 
@@ -46,7 +53,7 @@ class DocumentJobQueue:
         else:
             try:
                 import redis.asyncio as redis
-                client = redis.from_url(redis_url, decode_responses=True, socket_connect_timeout=2, socket_timeout=2)
+                client = redis.from_url(redis_url, decode_responses=True, socket_connect_timeout=2, socket_timeout=5)
                 await client.ping()
                 self.redis = client
             except Exception as exc:
@@ -165,7 +172,7 @@ class DocumentJobQueue:
                 if payload:
                     await self._requeue(payload)
                 raise
-            except asyncio.TimeoutError as exc:
+            except _TIMEOUT_ERRORS as exc:
                 # Queue polling timeouts are harmless; a timeout raised by a
                 # processor belongs to the active job and must be retried or
                 # dead-lettered rather than leaving it stuck in ``ingesting``.

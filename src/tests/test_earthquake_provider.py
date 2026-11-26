@@ -65,3 +65,36 @@ async def test_afad_provider_prefers_event_json_service():
     assert result.metadata["format"] == "json"
     assert result.data["earthquakes"][0]["event_id"] == "afad-1"
     assert "A&amp;B" in result.data["content"]
+
+
+@pytest.mark.asyncio
+async def test_afad_filters_small_events_and_formats_timestamps():
+    payload = [
+        {"date": "2026-10-10T10: 02:03", "magnitude": value, "location": "Test", "depth": 5}
+        for value in (1.1, 2.49, 2.5, 3.1)
+    ]
+    def handler(request):
+        assert request.url.params["minmag"] == "2.5"
+        return httpx.Response(200, json=payload)
+    async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+        result = await EarthquakeProvider(client=client).fetch(ProviderRequest(operation="earthquakes"))
+    assert [row["magnitude"] for row in result.data["earthquakes"]] == ["2.5", "3.1"]
+    assert "2026-10-10 10:02:03" in result.data["content"]
+
+
+@pytest.mark.asyncio
+async def test_afad_empty_filtered_result_is_not_an_error():
+    async with httpx.AsyncClient(transport=httpx.MockTransport(lambda request: httpx.Response(200, json=[]))) as client:
+        result = await EarthquakeProvider(client=client).fetch(ProviderRequest(operation="earthquakes"))
+    assert result.data["earthquakes"] == []
+    assert "bulunamadı" in result.data["content"]
+
+
+@pytest.mark.asyncio
+async def test_old_cached_result_is_filtered_and_rerendered():
+    rows = [{"date": "2026-10-10T10: 02:03", "magnitude": value,
+             "location": "Test", "depth_km": "5"} for value in ("1.2", "2.5")]
+    result = await EarthquakeProvider().normalize({"earthquakes": rows, "content": "old unfiltered"})
+    assert [row["magnitude"] for row in result["earthquakes"]] == ["2.5"]
+    assert "2026-10-10 10:02:03" in result["content"]
+    assert "old unfiltered" not in result["content"]

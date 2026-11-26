@@ -886,7 +886,9 @@ class TestCallbackHandler:
         formatted = CommandHandler(None, None, None, None)._format_feature_result(result, "fallback")
 
         assert "Bu bilgi beklenenden eski olabilir" in formatted
-        assert "Kaynak: <a href=\"https://example.test/rates\">Fixture provider</a>" in formatted
+        assert "https://example.test/rates" not in formatted
+        assert "Fixture provider" not in formatted
+        assert "Veri zamanı:" in formatted
 
 
 class TestMessageHandler:
